@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skor Ağı İçerik Motoru - V39 İmparatorluk (Kusursuz)</title>
+    <title>Skor Ağı İçerik Motoru - V39 İmparatorluk (Kusursuz - Dikey Maç Listesi)</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -137,29 +137,37 @@
         .badge-rel { background: #ff3333; color: #fff; }
 
         /* --- 🆕 YENİ EKLENEN MISSMAÇ ŞABLONU STİLLERİ (Hata Giderildi & Orijinal Tasarım) --- */
+        /* plate-missed (container) gets flex from general layout logic when active */
         .plate-missed { 
             position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
             background: transparent; padding: 0; border: none; box-shadow: none; 
-            /* display: flex BURADAN KALDIRILDI! Aksi halde diğer sayfalarda üstte kalır. */
+            z-index: 2; /* ensure it's above canvas overlay, below watermarks */
+            /* Removed flex styles, will be added by general system via active class. */
         }
 
-        .missed-x-bg {
-            position: absolute; top: 50%; left: 35%; transform: translate(-50%, -50%);
-            font-size: 1600px; font-weight: 900; line-height: 1;
-            color: var(--primary-color); opacity: 0.8; /* Orjinaldeki gibi büyük ve vurucu */
-            z-index: 1; font-family: 'Montserrat', sans-serif; pointer-events: none;
+        /* Wrap for player photo on left 50% */
+        .missed-player-wrap {
+            width: 50%; height: 100%;
+            display: flex; align-items: flex-end; justify-content: center;
+            overflow: hidden;
+            position: relative; /* to contain shadow if needed */
         }
 
-        .missed-player-img { 
-            position: absolute; bottom: 0; left: 5%; height: 95%; 
-            object-fit: contain; z-index: 5; 
+        /* The player image itself */
+        .missed-player-display-img { 
+            height: 95%; max-width: 90%; object-fit: contain; 
+            z-index: 5; 
             filter: drop-shadow(15px 10px 20px rgba(0,0,0,0.8)); 
         }
 
+        /* Right side list column on other 50% */
         .missed-matches-side { 
-            position: absolute; top: 0; right: 0; width: 450px; height: 100%;
+            width: 50%; height: 100%;
             display: flex; flex-direction: column; justify-content: center; 
-            z-index: 10; padding-right: 40px; box-sizing: border-box;
+            background: rgba(15, 15, 15, 0.85); backdrop-filter: blur(25px); 
+            border-left: 1px solid var(--plate-border); border-top: none; 
+            padding: 50px; box-sizing: border-box;
+            z-index: 10;
         }
 
         .missed-matches-list { 
@@ -482,8 +490,9 @@ Tete, Icardi, Zaha</textarea>
                 </div>
 
                 <div id="layout-missed" class="layout-wrapper plate-missed">
-                    <div class="missed-x-bg">X</div>
-                    <img id="missedPlayerDisplayImg" class="missed-player-img" src="https://images.unsplash.com/photo-1518605368461-1ee7e5b2228e?q=80&w=1000&auto=format&fit=crop" crossorigin="anonymous">
+                    <div class="missed-player-wrap">
+                        <img id="missedPlayerDisplayImg" class="missed-player-display-img" src="https://images.unsplash.com/photo-1518605368461-1ee7e5b2228e?q=80&w=1000&auto=format&fit=crop" crossorigin="anonymous">
+                    </div>
                     <div class="missed-matches-side">
                         <div class="missed-matches-list" id="displayMissedMatchesList"></div>
                     </div>
