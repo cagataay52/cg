@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skor Ağı İçerik Motoru - V39 İmparatorluk (Gelişmiş - Kaçırılan Maçlar)</title>
+    <title>Skor Ağı İçerik Motoru - V39 İmparatorluk (Kusursuz)</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -136,67 +136,52 @@
         .badge-uecl { background: #00B140; color: #fff; }
         .badge-rel { background: #ff3333; color: #fff; }
 
-        /* --- YENİ EKLENEN MISSMAÇ ŞABLONU STİLLERİ --- */
+        /* --- 🆕 YENİ EKLENEN MISSMAÇ ŞABLONU STİLLERİ (Hata Giderildi & Orijinal Tasarım) --- */
         .plate-missed { 
             position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
-            display: flex; gap: 0; background: transparent; padding: 0; border: none; box-shadow: none; 
+            background: transparent; padding: 0; border: none; box-shadow: none; 
+            /* display: flex BURADAN KALDIRILDI! Aksi halde diğer sayfalarda üstte kalır. */
         }
 
-        .missed-player-side { 
-            flex: 1; position: relative; display: flex; align-items: flex-end; justify-content: flex-start; 
-            overflow: hidden; padding-bottom: 50px; padding-left: 50px; 
+        .missed-x-bg {
+            position: absolute; top: 50%; left: 35%; transform: translate(-50%, -50%);
+            font-size: 1600px; font-weight: 900; line-height: 1;
+            color: var(--primary-color); opacity: 0.8; /* Orjinaldeki gibi büyük ve vurucu */
+            z-index: 1; font-family: 'Montserrat', sans-serif; pointer-events: none;
         }
 
         .missed-player-img { 
-            height: 1100px; object-fit: contain; z-index: 5; 
-            filter: drop-shadow(-15px 0 30px rgba(0,0,0,0.7)); 
-        }
-
-        .missed-background-x {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 1; pointer-events: none;
-            background: radial-gradient(circle at top left, var(--overlay-light) 0%, transparent 50%),
-                        radial-gradient(circle at bottom right, var(--overlay-light) 0%, transparent 50%);
+            position: absolute; bottom: 0; left: 5%; height: 95%; 
+            object-fit: contain; z-index: 5; 
+            filter: drop-shadow(15px 10px 20px rgba(0,0,0,0.8)); 
         }
 
         .missed-matches-side { 
-            width: 500px; display: flex; flex-direction: column; 
-            padding: 50px; background: rgba(15, 15, 15, 0.85); backdrop-filter: blur(25px); 
-            border-left: 1px solid var(--plate-border); border-top: none; 
+            position: absolute; top: 0; right: 0; width: 450px; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; 
+            z-index: 10; padding-right: 40px; box-sizing: border-box;
         }
 
         .missed-matches-list { 
-            flex: 1; display: flex; flex-direction: column; gap: 30px; 
-            overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--primary-color) #000;
+            display: flex; flex-direction: column; gap: 35px; align-items: center; justify-content: center; height: 100%;
         }
 
         .missed-match-row { 
-            display: flex; flex-direction: column; align-items: center; text-align: center; 
+            display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
         }
 
         .missed-logo { 
-            width: 80px; height: 80px; object-fit: contain; flex-shrink: 0; 
-            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); margin-bottom: 10px; 
+            width: 95px; height: 95px; object-fit: contain; flex-shrink: 0; 
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.6)); 
         }
 
         .missed-team-name { 
             font-size: 26px; font-weight: 800; color: #fff; text-transform: uppercase; 
-            word-wrap: break-word; line-height: 1.1; 
+            text-shadow: 0 5px 10px rgba(0,0,0,0.8); word-wrap: break-word; line-height: 1.1; 
         }
-
-        .missed-info { 
-            font-size: 20px; font-weight: 600; color: #aaa; margin-left: 8px; 
-        }
-
-        .missed-footer { 
-            margin-top: auto; padding-top: 30px; display: flex; align-items: center; 
-            justify-content: center; gap: 10px; opacity: 0.8; 
-        }
-
-        .sabah-logo { height: 30px; object-fit: contain; }
-        .sabah-spor-text { 
-            background: #000; color: #fff; font-size: 20px; font-weight: 900; 
-            padding: 5px 10px; border-radius: 5px; text-transform: uppercase; letter-spacing: 1px; 
+        
+        .missed-info-text {
+            color: #ccc; font-weight: 600; font-size: 22px; margin-left: 5px;
         }
     </style>
 </head>
@@ -414,12 +399,16 @@ Tete, Icardi, Zaha</textarea>
         <div id="quoteControls" class="control-group hidden-control"><label>Söz</label><textarea id="quoteTextInput" rows="4" oninput="updateContent()">"Sahada basmadık yer bırakmadık."</textarea><label>Kişi</label><input type="text" id="quoteAuthorInput" value="OKAN BURUK" oninput="updateContent()"><label>Ünvan</label><input type="text" id="quoteRoleInput" value="Teknik Direktör" oninput="updateContent()"></div>
         <div id="injuryControls" class="control-group hidden-control"><label>Başlık</label><input type="text" id="injuryTitleInput" value="KAMP KADROSUNDA YOK" oninput="updateContent()"><label>Oyuncular</label><textarea id="injuryListInput" rows="4" oninput="updateContent()">Icardi | Sakatlık</textarea></div>
         <div id="transferControls" class="control-group hidden-control"><label>Resim</label><input type="file" accept="image/*" onchange="loadImage(event, 'transferPlayerImg')"><label>Etiket</label><input type="text" id="trTagInput" value="ÖZEL HABER" oninput="updateContent()"><label>İsim</label><input type="text" id="trNameInput" value="V. OSIMHEN" oninput="updateContent()"><label>Detay 1</label><input type="text" id="trDet1Input" value="Bedel | Kiralık" oninput="updateContent()"><label>Detay 2</label><input type="text" id="trDet2Input" value="Sözleşme | 2025" oninput="updateContent()"><label>Açıklama</label><textarea id="trDescInput" rows="2" oninput="updateContent()">"Anlaşma tamamlandı."</textarea></div>
-        <div id="missed_matchesControls" class="control-group hidden-control"><label>Futbolcu / Teknik Adam Resmi</label><input type="file" accept="image/*" onchange="loadImage(event, 'missedPlayerImg')"><label style="margin-top: 10px;">Kaçırılan Maçlar (Format: TAKIM | EK BİLGİ)</label><textarea id="missedMatchesInput" rows="10" oninput="updateContent()">Trabzonspor | (D)
-Göztepe | (D)
-Kocaelispor
-Gençlerbirliği | (D)
-Gençlerbirliği | (ZTK)
-Fenerbahçe</textarea></div>
+        
+        <div id="missed_matchesControls" class="control-group hidden-control">
+            <label>Futbolcu / Teknik Adam Resmi</label>
+            <input type="file" accept="image/*" onchange="loadImage(event, 'missedPlayerImg')">
+            <label style="margin-top: 15px; color: var(--primary-color);">Dinamik Maç Listesi</label>
+            <div id="dynamicMissedMatches"></div>
+            <button type="button" class="ai-btn vision" onclick="addMissedMatchRow()" style="margin-top:10px;">➕ Yeni Maç Ekle</button>
+            <small style="color:#aaa; font-size:10px; display:block; margin-top:5px;">Her satırdaki dosya seç butonundan o maça özel logo ekleyebilirsiniz.</small>
+        </div>
+
         <div id="emptyControls" class="control-group hidden-control" style="border-color:var(--primary-color);"><label style="color: var(--primary-color);">REELS KAPAK MODU</label><p style="font-size: 12px; color: #ccc;">Bu şablonda tüm cam paneller gizlenir.</p></div>
 
         <div class="control-group" style="border: 2px solid #555;">
@@ -433,6 +422,7 @@ Fenerbahçe</textarea></div>
             <label style="color: var(--primary-color); text-align:center; font-size:13px;">ANLIK MANUEL LOGO ➕</label>
             <input type="text" id="manualTeamName" placeholder="Örn: Brest">
             <input type="file" accept="image/*" onchange="uploadManualLogo(event)">
+            <small style="color:#aaa; font-size:10px; display:block; margin-top:5px; text-align:center;">Puan Durumu gibi genel listelerde çalışır.</small>
         </div>
 
         <div class="download-btns-wrapper">
@@ -492,15 +482,10 @@ Fenerbahçe</textarea></div>
                 </div>
 
                 <div id="layout-missed" class="layout-wrapper plate-missed">
-                    <div class="missed-player-side">
-                        <div class="missed-background-x"></div>
-                        <img id="missedPlayerDisplayImg" class="missed-player-img" src="https://images.unsplash.com/photo-1518605368461-1ee7e5b2228e?q=80&w=1000&auto=format&fit=crop" crossorigin="anonymous">
-                    </div>
+                    <div class="missed-x-bg">X</div>
+                    <img id="missedPlayerDisplayImg" class="missed-player-img" src="https://images.unsplash.com/photo-1518605368461-1ee7e5b2228e?q=80&w=1000&auto=format&fit=crop" crossorigin="anonymous">
                     <div class="missed-matches-side">
                         <div class="missed-matches-list" id="displayMissedMatchesList"></div>
-                        <div class="missed-footer">
-                            <div class="watermark wm-bottom-center" id="displayWatermarkMissed" style="font-size: 20px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: 1px;">Skor Ağı</div>
-                        </div>
                     </div>
                 </div>
 
@@ -512,7 +497,7 @@ Fenerbahçe</textarea></div>
     <script>
         let manualLogos = {}; let lastMdHome = ""; let lastMdAway = "";
         
-        // --- YENİ EKLENEN: OTOMATİK METİN BOYUTLANDIRICI ---
+        // --- OTOMATİK METİN BOYUTLANDIRICI ---
         function autoFitText(elementId, defaultSize, minSize) {
             const el = document.getElementById(elementId);
             if (!el) return;
@@ -525,7 +510,7 @@ Fenerbahçe</textarea></div>
             }
         }
 
-        // autoFitText'i bir element referansı alan bir versiyon
+        // Element alarak çalışan versiyonu
         function autoFitTextElement(el, defaultSize, minSize) {
             if (!el) return;
             el.style.fontSize = defaultSize + 'px';
@@ -534,6 +519,46 @@ Fenerbahçe</textarea></div>
             while (el.scrollWidth > el.clientWidth && currentSize > minSize) {
                 currentSize--;
                 el.style.fontSize = currentSize + 'px';
+            }
+        }
+
+        // --- YENİ EKLENEN: DİNAMİK MAÇ LİSTESİ VERİSİ ---
+        let missedMatchesData = [
+            { team: "Trabzonspor", info: "(D)", customLogo: "" },
+            { team: "Göztepe", info: "(D)", customLogo: "" },
+            { team: "Kocaelispor", info: "", customLogo: "" },
+            { team: "Gençlerbirliği", info: "(D)", customLogo: "" },
+            { team: "Fenerbahçe", info: "", customLogo: "" }
+        ];
+
+        function renderMissedMatchesInputs() {
+            const container = document.getElementById('dynamicMissedMatches');
+            container.innerHTML = '';
+            missedMatchesData.forEach((match, index) => {
+                container.innerHTML += `
+                    <div style="display:flex; gap:5px; margin-bottom:5px; align-items:center; background:#222; padding:5px; border-radius:5px;">
+                        <input type="text" placeholder="Takım" value="${match.team}" oninput="updateMissedMatch(${index}, 'team', this.value)" style="flex:2; padding:8px; font-size:12px;">
+                        <input type="text" placeholder="Bilgi" value="${match.info}" oninput="updateMissedMatch(${index}, 'info', this.value)" style="flex:1; padding:8px; font-size:12px;">
+                        <input type="file" accept="image/*" title="Özel Logo Yükle" onchange="handleMissedMatchLogo(${index}, event)" style="width: 85px;">
+                        <button onclick="removeMissedMatch(${index})" style="background:#ff3333; color:white; border:none; border-radius:4px; padding:8px; cursor:pointer; font-weight:bold;">X</button>
+                    </div>
+                `;
+            });
+            updateContent();
+        }
+
+        function updateMissedMatch(index, key, val) { missedMatchesData[index][key] = val; updateContent(); }
+        function removeMissedMatch(index) { missedMatchesData.splice(index, 1); renderMissedMatchesInputs(); }
+        function addMissedMatchRow() { missedMatchesData.push({ team: "", info: "", customLogo: "" }); renderMissedMatchesInputs(); }
+        function handleMissedMatchLogo(index, event) {
+            const file = event.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = e => { 
+                    missedMatchesData[index].customLogo = e.target.result; 
+                    updateContent(); 
+                };
+                reader.readAsDataURL(file);
             }
         }
 
@@ -625,6 +650,7 @@ Fenerbahçe</textarea></div>
         
         window.onload = function() { 
             loadFromLocal(); updateTemplateUI(); fetchRSS(); setInterval(fetchRSS, 60000); initDrawing();
+            renderMissedMatchesInputs(); // Listeyi ekrana bas
             if(document.getElementById('mdHomeInput')) { lastMdHome = document.getElementById('mdHomeInput').value; lastMdAway = document.getElementById('mdAwayInput').value; }
         };
         
@@ -633,17 +659,17 @@ Fenerbahçe</textarea></div>
         function updateFormat() { const format = document.getElementById('formatType').value; const canvas = document.getElementById('exportCanvas'); const wrapper = document.getElementById('previewWrapper'); if(format === 'story') { canvas.classList.remove('format-post'); canvas.classList.add('format-story'); wrapper.classList.remove('wrapper-post'); wrapper.classList.add('wrapper-story'); } else { canvas.classList.remove('format-story'); canvas.classList.add('format-post'); wrapper.classList.remove('wrapper-story'); wrapper.classList.add('wrapper-post'); } if(document.getElementById('watermarkPosition')) { document.getElementById('displayWatermark').className = 'watermark ' + document.getElementById('watermarkPosition').value; } saveToLocal(); }
         function handleTitle(inputId, displayId) { const inputEl = document.getElementById(inputId); if(!inputEl) return; const val = inputEl.value.trim(); const el = document.getElementById(displayId); if(val === "") { el.style.display = "none"; } else { el.style.display = "block"; el.innerText = val; } }
 
-        // --- YENİ EKLENEN: REFACTOR EDİLMİŞ MERKEZİ GÜNCELLEME SİSTEMİ ---
+        // --- MERKEZİ GÜNCELLEME SİSTEMİ ---
         function updateContent() {
             saveToLocal();
             
             // 1. GENEL AYARLARI GÜNCELLE
-            if(document.getElementById('watermarkInput')) { document.getElementById('displayWatermark').innerText = document.getElementById('watermarkInput').value; document.getElementById('displayWatermark').className = 'watermark ' + document.getElementById('watermarkPosition').value; document.getElementById('displayWatermarkMissed').innerText = document.getElementById('watermarkInput').value; }
+            if(document.getElementById('watermarkInput')) { document.getElementById('displayWatermark').innerText = document.getElementById('watermarkInput').value; document.getElementById('displayWatermark').className = 'watermark ' + document.getElementById('watermarkPosition').value; }
             handleTitle('lineupTitleInput', 'displayLineupTitle'); handleTitle('tweetTitleInput', 'displayTweetTitle'); handleTitle('lineupVisTitleInput', 'displayLineupVisTitle'); handleTitle('compTitleInput', 'displayCompTitle'); handleTitle('topScorersTitleInput', 'displayTopScorersTitle'); handleTitle('standingsTitleInput', 'displayStandingsTitle'); handleTitle('fixturesTitleInput', 'displayFixturesTitle'); handleTitle('matchupsTitleInput', 'displayMatchupsTitle'); handleTitle('radarTitleInput', 'displayRadarTitle'); handleTitle('formGuideTitleInput', 'displayFormGuideTitle'); handleTitle('injuryTitleInput', 'displayInjuryTitle'); handleTitle('mdTitleInput', 'displayMdTitle');
             
             const template = document.getElementById('templateType').value;
 
-            // 2. SADECE AÇIK OLAN ŞABLONU GÜNCELLE (Performans ve temiz kod)
+            // 2. SADECE AÇIK OLAN ŞABLONU GÜNCELLE
             if (template === 'matchday') {
                 const currentMdHome = document.getElementById('mdHomeInput').value; const currentMdAway = document.getElementById('mdAwayInput').value; document.getElementById('displayMdHomeName').innerText = currentMdHome; document.getElementById('displayMdAwayName').innerText = currentMdAway; if(currentMdHome !== lastMdHome) { document.getElementById('mdHomeLogo').src = getTeamLogo(currentMdHome); lastMdHome = currentMdHome; } if(currentMdAway !== lastMdAway) { document.getElementById('mdAwayLogo').src = getTeamLogo(currentMdAway); lastMdAway = currentMdAway; } document.getElementById('displayMdTime').innerText = document.getElementById('mdTimeInput').value; document.getElementById('displayMdDate').innerText = document.getElementById('mdDateInput').value; const stadium = document.getElementById('mdStadiumInput').value; const broadcaster = document.getElementById('mdBroadcasterInput').value; const combinedPill = document.getElementById('displayMdCombinedPill'); const stdWrap = document.getElementById('displayMdStadiumWrap'); const brdWrap = document.getElementById('displayMdBroadcasterWrap'); const div = document.getElementById('displayMdDivider'); if(stadium || broadcaster) { combinedPill.style.display = 'inline-flex'; if(stadium) { stdWrap.style.display = 'flex'; document.getElementById('displayMdStadium').innerText = stadium; } else { stdWrap.style.display = 'none'; } if(broadcaster) { brdWrap.style.display = 'flex'; document.getElementById('displayMdBroadcaster').innerText = broadcaster; } else { brdWrap.style.display = 'none'; } div.style.display = (stadium && broadcaster) ? 'block' : 'none'; } else { combinedPill.style.display = 'none'; }
                 autoFitText('displayMdHomeName', 32, 20); autoFitText('displayMdAwayName', 32, 20);
@@ -736,23 +762,21 @@ Fenerbahçe</textarea></div>
             }
             else if (template === 'missed_matches') {
                 let muHtml = '';
-                document.getElementById('missedMatchesInput').value.split('\n').filter(r => r.trim() !== '').forEach(row => {
-                    const cols = row.split('|').map(c => c.trim());
-                    if(cols.length >= 1) {
-                        let teamName = cols[0];
-                        let missedInfo = cols.length >= 2 ? cols[1] : '';
+                missedMatchesData.forEach(match => {
+                    if(match.team.trim() !== '' || match.customLogo !== '') {
+                        let logoSrc = match.customLogo ? match.customLogo : getTeamLogo(match.team);
+                        let infoText = match.info ? `<span class="missed-info-text">${match.info}</span>` : '';
                         muHtml += `<div class="missed-match-row">
-                            <img src="${getTeamLogo(teamName)}" crossorigin="anonymous" class="missed-logo">
-                            <div class="missed-team-name">${teamName} <span class="missed-info">${missedInfo}</span></div>
+                            <img src="${logoSrc}" crossorigin="anonymous" class="missed-logo">
+                            <div class="missed-team-name">${match.team}${infoText}</div>
                         </div>`;
                     }
                 });
                 document.getElementById('displayMissedMatchesList').innerHTML = muHtml;
-                // auto-fit'i etkinleştir. Takım isimleri dikey olduğu için auto-fit çok gerekli olmayabilir. Yine de, dikey layout'ta çok uzun bir isim varsa ekrana sığdırabiliriz.
+                
+                // İsimleri kutuya sığdırmak için
                 const missedNameElements = document.querySelectorAll('.missed-team-name');
-                missedNameElements.forEach(el => {
-                    autoFitTextElement(el, 26, 18); 
-                });
+                missedNameElements.forEach(el => { autoFitTextElement(el, 26, 18); });
             }
         }
 
