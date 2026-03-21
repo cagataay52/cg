@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skor Ağı İçerik Motoru - V39 İmparatorluk (Gelişmiş)</title>
+    <title>Skor Ağı İçerik Motoru - V39 İmparatorluk (Gelişmiş - Kaçırılan Maçlar)</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -45,7 +45,6 @@
         .theme-uel { --primary-color: #F6821F; --overlay-dark: rgba(40,15,0,0.95); --overlay-light: rgba(30,10,0,0.4); }
         .theme-uecl { --primary-color: #00B140; --overlay-dark: rgba(0,30,10,0.95); --overlay-light: rgba(0,15,5,0.4); }
         .theme-champ { --primary-color: #FFD700; --overlay-dark: rgba(30,20,0,0.95); --overlay-light: rgba(40,30,0,0.4); }
-        /* 🇹🇷 MİLLİ TAKIM TEMASI EKLENDİ */
         .theme-national { --primary-color: #E30A17; --overlay-dark: rgba(25, 5, 5, 0.95); --overlay-light: rgba(40, 10, 10, 0.4); }
 
         .canvas-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; transition: background 0.3s; pointer-events: none; }
@@ -136,6 +135,69 @@
         .badge-uel { background: #F6821F; color: #000; }
         .badge-uecl { background: #00B140; color: #fff; }
         .badge-rel { background: #ff3333; color: #fff; }
+
+        /* --- YENİ EKLENEN MISSMAÇ ŞABLONU STİLLERİ --- */
+        .plate-missed { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            display: flex; gap: 0; background: transparent; padding: 0; border: none; box-shadow: none; 
+        }
+
+        .missed-player-side { 
+            flex: 1; position: relative; display: flex; align-items: flex-end; justify-content: flex-start; 
+            overflow: hidden; padding-bottom: 50px; padding-left: 50px; 
+        }
+
+        .missed-player-img { 
+            height: 1100px; object-fit: contain; z-index: 5; 
+            filter: drop-shadow(-15px 0 30px rgba(0,0,0,0.7)); 
+        }
+
+        .missed-background-x {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; pointer-events: none;
+            background: radial-gradient(circle at top left, var(--overlay-light) 0%, transparent 50%),
+                        radial-gradient(circle at bottom right, var(--overlay-light) 0%, transparent 50%);
+        }
+
+        .missed-matches-side { 
+            width: 500px; display: flex; flex-direction: column; 
+            padding: 50px; background: rgba(15, 15, 15, 0.85); backdrop-filter: blur(25px); 
+            border-left: 1px solid var(--plate-border); border-top: none; 
+        }
+
+        .missed-matches-list { 
+            flex: 1; display: flex; flex-direction: column; gap: 30px; 
+            overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--primary-color) #000;
+        }
+
+        .missed-match-row { 
+            display: flex; flex-direction: column; align-items: center; text-align: center; 
+        }
+
+        .missed-logo { 
+            width: 80px; height: 80px; object-fit: contain; flex-shrink: 0; 
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); margin-bottom: 10px; 
+        }
+
+        .missed-team-name { 
+            font-size: 26px; font-weight: 800; color: #fff; text-transform: uppercase; 
+            word-wrap: break-word; line-height: 1.1; 
+        }
+
+        .missed-info { 
+            font-size: 20px; font-weight: 600; color: #aaa; margin-left: 8px; 
+        }
+
+        .missed-footer { 
+            margin-top: auto; padding-top: 30px; display: flex; align-items: center; 
+            justify-content: center; gap: 10px; opacity: 0.8; 
+        }
+
+        .sabah-logo { height: 30px; object-fit: contain; }
+        .sabah-spor-text { 
+            background: #000; color: #fff; font-size: 20px; font-weight: 900; 
+            padding: 5px 10px; border-radius: 5px; text-transform: uppercase; letter-spacing: 1px; 
+        }
     </style>
 </head>
 <body>
@@ -182,7 +244,8 @@
                 <option value="quote">21. Flaş Röportaj 🎙️</option>
                 <option value="injury">22. Sakatlık Raporu 🚑</option>
                 <option value="transfer">23. Transfer Haberi 🤝</option>
-                <option value="empty" style="color:var(--primary-color); font-weight:bold;">24. Boş Şablon (Reels Kapağı) 🖼️</option>
+                <option value="missed_matches">24. Kaçırılan Maçlar (Özel Liste) 🗓️</option>
+                <option value="empty" style="color:var(--primary-color); font-weight:bold;">25. Boş Şablon (Reels Kapağı) 🖼️</option>
             </select>
         </div>
 
@@ -351,6 +414,12 @@ Tete, Icardi, Zaha</textarea>
         <div id="quoteControls" class="control-group hidden-control"><label>Söz</label><textarea id="quoteTextInput" rows="4" oninput="updateContent()">"Sahada basmadık yer bırakmadık."</textarea><label>Kişi</label><input type="text" id="quoteAuthorInput" value="OKAN BURUK" oninput="updateContent()"><label>Ünvan</label><input type="text" id="quoteRoleInput" value="Teknik Direktör" oninput="updateContent()"></div>
         <div id="injuryControls" class="control-group hidden-control"><label>Başlık</label><input type="text" id="injuryTitleInput" value="KAMP KADROSUNDA YOK" oninput="updateContent()"><label>Oyuncular</label><textarea id="injuryListInput" rows="4" oninput="updateContent()">Icardi | Sakatlık</textarea></div>
         <div id="transferControls" class="control-group hidden-control"><label>Resim</label><input type="file" accept="image/*" onchange="loadImage(event, 'transferPlayerImg')"><label>Etiket</label><input type="text" id="trTagInput" value="ÖZEL HABER" oninput="updateContent()"><label>İsim</label><input type="text" id="trNameInput" value="V. OSIMHEN" oninput="updateContent()"><label>Detay 1</label><input type="text" id="trDet1Input" value="Bedel | Kiralık" oninput="updateContent()"><label>Detay 2</label><input type="text" id="trDet2Input" value="Sözleşme | 2025" oninput="updateContent()"><label>Açıklama</label><textarea id="trDescInput" rows="2" oninput="updateContent()">"Anlaşma tamamlandı."</textarea></div>
+        <div id="missed_matchesControls" class="control-group hidden-control"><label>Futbolcu / Teknik Adam Resmi</label><input type="file" accept="image/*" onchange="loadImage(event, 'missedPlayerImg')"><label style="margin-top: 10px;">Kaçırılan Maçlar (Format: TAKIM | EK BİLGİ)</label><textarea id="missedMatchesInput" rows="10" oninput="updateContent()">Trabzonspor | (D)
+Göztepe | (D)
+Kocaelispor
+Gençlerbirliği | (D)
+Gençlerbirliği | (ZTK)
+Fenerbahçe</textarea></div>
         <div id="emptyControls" class="control-group hidden-control" style="border-color:var(--primary-color);"><label style="color: var(--primary-color);">REELS KAPAK MODU</label><p style="font-size: 12px; color: #ccc;">Bu şablonda tüm cam paneller gizlenir.</p></div>
 
         <div class="control-group" style="border: 2px solid #555;">
@@ -422,6 +491,19 @@ Tete, Icardi, Zaha</textarea>
                     <div class="newspaper-body" id="displayNewsPaperBody">Temsilcimiz, Avrupa'nın dev takımını deplasmanda devirerek tarih yazdı...</div>
                 </div>
 
+                <div id="layout-missed" class="layout-wrapper plate-missed">
+                    <div class="missed-player-side">
+                        <div class="missed-background-x"></div>
+                        <img id="missedPlayerDisplayImg" class="missed-player-img" src="https://images.unsplash.com/photo-1518605368461-1ee7e5b2228e?q=80&w=1000&auto=format&fit=crop" crossorigin="anonymous">
+                    </div>
+                    <div class="missed-matches-side">
+                        <div class="missed-matches-list" id="displayMissedMatchesList"></div>
+                        <div class="missed-footer">
+                            <div class="watermark wm-bottom-center" id="displayWatermarkMissed" style="font-size: 20px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: 1px;">Skor Ağı</div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="watermark wm-bottom-center" id="displayWatermark">Skor Ağı</div>
             </div>
         </div>
@@ -433,6 +515,18 @@ Tete, Icardi, Zaha</textarea>
         // --- YENİ EKLENEN: OTOMATİK METİN BOYUTLANDIRICI ---
         function autoFitText(elementId, defaultSize, minSize) {
             const el = document.getElementById(elementId);
+            if (!el) return;
+            el.style.fontSize = defaultSize + 'px';
+            el.style.whiteSpace = 'nowrap';
+            let currentSize = defaultSize;
+            while (el.scrollWidth > el.clientWidth && currentSize > minSize) {
+                currentSize--;
+                el.style.fontSize = currentSize + 'px';
+            }
+        }
+
+        // autoFitText'i bir element referansı alan bir versiyon
+        function autoFitTextElement(el, defaultSize, minSize) {
             if (!el) return;
             el.style.fontSize = defaultSize + 'px';
             el.style.whiteSpace = 'nowrap';
@@ -535,7 +629,7 @@ Tete, Icardi, Zaha</textarea>
         };
         
         function loadBg(event) { const reader = new FileReader(); reader.onload = function() { document.getElementById('exportCanvas').style.backgroundImage = `url('${reader.result}')`; }; if(event.target.files[0]) reader.readAsDataURL(event.target.files[0]); }
-        function loadImage(event, type) { const reader = new FileReader(); reader.onload = function() { if(type === 'homeLogo') { document.getElementById('homeLogo1').src = reader.result; document.getElementById('homeLogo2').src = reader.result; document.getElementById('homeLogo3').src = reader.result; document.getElementById('homeLogo4').src = reader.result; document.getElementById('mdHomeLogo').src = reader.result; if(document.getElementById('mdHomeInput')) lastMdHome = document.getElementById('mdHomeInput').value; } else if(type === 'awayLogo') { document.getElementById('awayLogo1').src = reader.result; document.getElementById('awayLogo2').src = reader.result; document.getElementById('mdAwayLogo').src = reader.result; if(document.getElementById('mdAwayInput')) lastMdAway = document.getElementById('mdAwayInput').value; } else if(type === 'leagueBadgeImg') { document.getElementById('leagueBadgeImg').src = reader.result; } else if(type === 'transferPlayerImg') { document.getElementById('transferPlayerImg').src = reader.result; } else if(type === 'newsImg') { document.getElementById('newsImg').src = reader.result; } else if(type === 'compP1Img') { document.getElementById('compP1Img').src = reader.result; } else if(type === 'compP2Img') { document.getElementById('compP2Img').src = reader.result; } else if(type === 'newsPaperImg') { document.getElementById('newsPaperImg').src = reader.result; } else if(type === 'mvImg') { document.getElementById('mvImg').src = reader.result; } else if(type === 'twAvatarImg') { document.getElementById('twAvatarImg').src = reader.result; } }; if(event.target.files[0]) reader.readAsDataURL(event.target.files[0]); }
+        function loadImage(event, type) { const reader = new FileReader(); reader.onload = function() { if(type === 'homeLogo') { document.getElementById('homeLogo1').src = reader.result; document.getElementById('homeLogo2').src = reader.result; document.getElementById('homeLogo3').src = reader.result; document.getElementById('homeLogo4').src = reader.result; document.getElementById('mdHomeLogo').src = reader.result; if(document.getElementById('mdHomeInput')) lastMdHome = document.getElementById('mdHomeInput').value; } else if(type === 'awayLogo') { document.getElementById('awayLogo1').src = reader.result; document.getElementById('awayLogo2').src = reader.result; document.getElementById('mdAwayLogo').src = reader.result; if(document.getElementById('mdAwayInput')) lastMdAway = document.getElementById('mdAwayInput').value; } else if(type === 'leagueBadgeImg') { document.getElementById('leagueBadgeImg').src = reader.result; } else if(type === 'transferPlayerImg') { document.getElementById('transferPlayerImg').src = reader.result; } else if(type === 'newsImg') { document.getElementById('newsImg').src = reader.result; } else if(type === 'compP1Img') { document.getElementById('compP1Img').src = reader.result; } else if(type === 'compP2Img') { document.getElementById('compP2Img').src = reader.result; } else if(type === 'newsPaperImg') { document.getElementById('newsPaperImg').src = reader.result; } else if(type === 'mvImg') { document.getElementById('mvImg').src = reader.result; } else if(type === 'twAvatarImg') { document.getElementById('twAvatarImg').src = reader.result; } else if(type === 'missedPlayerImg') { document.getElementById('missedPlayerDisplayImg').src = reader.result; } }; if(event.target.files[0]) reader.readAsDataURL(event.target.files[0]); }
         function updateFormat() { const format = document.getElementById('formatType').value; const canvas = document.getElementById('exportCanvas'); const wrapper = document.getElementById('previewWrapper'); if(format === 'story') { canvas.classList.remove('format-post'); canvas.classList.add('format-story'); wrapper.classList.remove('wrapper-post'); wrapper.classList.add('wrapper-story'); } else { canvas.classList.remove('format-story'); canvas.classList.add('format-post'); wrapper.classList.remove('wrapper-story'); wrapper.classList.add('wrapper-post'); } if(document.getElementById('watermarkPosition')) { document.getElementById('displayWatermark').className = 'watermark ' + document.getElementById('watermarkPosition').value; } saveToLocal(); }
         function handleTitle(inputId, displayId) { const inputEl = document.getElementById(inputId); if(!inputEl) return; const val = inputEl.value.trim(); const el = document.getElementById(displayId); if(val === "") { el.style.display = "none"; } else { el.style.display = "block"; el.innerText = val; } }
 
@@ -544,7 +638,7 @@ Tete, Icardi, Zaha</textarea>
             saveToLocal();
             
             // 1. GENEL AYARLARI GÜNCELLE
-            if(document.getElementById('watermarkInput')) { document.getElementById('displayWatermark').innerText = document.getElementById('watermarkInput').value; document.getElementById('displayWatermark').className = 'watermark ' + document.getElementById('watermarkPosition').value; }
+            if(document.getElementById('watermarkInput')) { document.getElementById('displayWatermark').innerText = document.getElementById('watermarkInput').value; document.getElementById('displayWatermark').className = 'watermark ' + document.getElementById('watermarkPosition').value; document.getElementById('displayWatermarkMissed').innerText = document.getElementById('watermarkInput').value; }
             handleTitle('lineupTitleInput', 'displayLineupTitle'); handleTitle('tweetTitleInput', 'displayTweetTitle'); handleTitle('lineupVisTitleInput', 'displayLineupVisTitle'); handleTitle('compTitleInput', 'displayCompTitle'); handleTitle('topScorersTitleInput', 'displayTopScorersTitle'); handleTitle('standingsTitleInput', 'displayStandingsTitle'); handleTitle('fixturesTitleInput', 'displayFixturesTitle'); handleTitle('matchupsTitleInput', 'displayMatchupsTitle'); handleTitle('radarTitleInput', 'displayRadarTitle'); handleTitle('formGuideTitleInput', 'displayFormGuideTitle'); handleTitle('injuryTitleInput', 'displayInjuryTitle'); handleTitle('mdTitleInput', 'displayMdTitle');
             
             const template = document.getElementById('templateType').value;
@@ -640,6 +734,26 @@ Tete, Icardi, Zaha</textarea>
             else if (template === 'quote') {
                 document.getElementById('displayQuoteText').innerText = document.getElementById('quoteTextInput').value; document.getElementById('displayQuoteAuthor').innerText = document.getElementById('quoteAuthorInput').value; const roleEl = document.getElementById('quoteRoleInput'); if(roleEl){ const role = roleEl.value; document.getElementById('displayQuoteRole').innerText = role ? `| ${role}` : ""; }
             }
+            else if (template === 'missed_matches') {
+                let muHtml = '';
+                document.getElementById('missedMatchesInput').value.split('\n').filter(r => r.trim() !== '').forEach(row => {
+                    const cols = row.split('|').map(c => c.trim());
+                    if(cols.length >= 1) {
+                        let teamName = cols[0];
+                        let missedInfo = cols.length >= 2 ? cols[1] : '';
+                        muHtml += `<div class="missed-match-row">
+                            <img src="${getTeamLogo(teamName)}" crossorigin="anonymous" class="missed-logo">
+                            <div class="missed-team-name">${teamName} <span class="missed-info">${missedInfo}</span></div>
+                        </div>`;
+                    }
+                });
+                document.getElementById('displayMissedMatchesList').innerHTML = muHtml;
+                // auto-fit'i etkinleştir. Takım isimleri dikey olduğu için auto-fit çok gerekli olmayabilir. Yine de, dikey layout'ta çok uzun bir isim varsa ekrana sığdırabiliriz.
+                const missedNameElements = document.querySelectorAll('.missed-team-name');
+                missedNameElements.forEach(el => {
+                    autoFitTextElement(el, 26, 18); 
+                });
+            }
         }
 
         function updateTheme() { const canvas = document.getElementById('exportCanvas'); const formatCls = Array.from(canvas.classList).find(cls => cls.startsWith('format-')); const modeCls = Array.from(canvas.classList).find(cls => cls.startsWith('mode-')); canvas.className = `canvas-area ${formatCls} ${document.getElementById('themeType').value} ${modeCls}`; saveToLocal(); }
@@ -664,6 +778,7 @@ Tete, Icardi, Zaha</textarea>
             else if (template === 'transfer') { canvas.className = `canvas-area ${formatCls} ${theme} mode-side`; document.getElementById('layout-side').classList.add('active'); document.getElementById('view-transfer').classList.add('active'); document.getElementById('transferControls').classList.remove('hidden-control'); }
             else if (template === 'news') { canvas.className = `canvas-area ${formatCls} ${theme} mode-center`; document.getElementById('layout-news').classList.add('active'); document.getElementById('newsControls').classList.remove('hidden-control'); }
             else if (template === 'newspaper') { canvas.className = `canvas-area ${formatCls} ${theme} mode-newspaper`; document.getElementById('layout-newspaper').classList.add('active'); document.getElementById('newspaperControls').classList.remove('hidden-control'); }
+            else if (template === 'missed_matches') { canvas.className = `canvas-area ${formatCls} ${theme} mode-center`; document.getElementById('layout-missed').classList.add('active'); document.getElementById('missed_matchesControls').classList.remove('hidden-control'); }
             else if (template === 'empty') { canvas.className = `canvas-area ${formatCls} ${theme} mode-center`; document.getElementById('layout-empty').classList.add('active'); document.getElementById('view-empty').classList.add('active'); document.getElementById('emptyControls').classList.remove('hidden-control'); document.getElementById('teamLogosControl').classList.add('hidden-control'); if(manualLogoPanel) manualLogoPanel.style.display = 'none'; }
             updateContent();
         }
