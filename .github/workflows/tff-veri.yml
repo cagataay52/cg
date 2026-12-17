@@ -1,0 +1,44 @@
+name: TFF verisi
+
+# Süper Lig ve 1. Lig puan durumu, fikstür, sonuçlar ve gol krallığını TFF'nin sitesinden okur,
+# skor-agi/veri/tff.json dosyasına yazar. Skor Ağı editöründeki "TFF" veri kaynağı bu dosyayı kullanır.
+on:
+  schedule:
+    - cron: "13,43 6-21 * * *" # Türkiye saatiyle 09.13 - 00.43 arası, yarım saatte bir
+  workflow_dispatch: # Actions sekmesinden elle çalıştırmak için
+  push:
+    paths:
+      - "skor-agi/veri/tff-cek.mjs"
+      - ".github/workflows/tff-veri.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tff-veri
+  cancel-in-progress: false
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: TFF'den oku
+        run: node skor-agi/veri/tff-cek.mjs
+      - name: Değiştiyse kaydet
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git add skor-agi/veri/tff.json
+          if git diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "TFF verisi güncellendi"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
