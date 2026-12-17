@@ -3,7 +3,7 @@
 Spor sayfası için Instagram ve TikTok gönderileri hazırlayan editör. Tek dosyadır (`index.html`) ve kurulum gerektirmeden tarayıcıda çalışır.
 
 ## Şablonlar (19)
-- **Maç:** maç günü · ilk 11 (kadro, forma numaraları, yedekler) · anlık kart (gol, penaltı, kırmızı kart, ilk yarı, maç başladı, sakatlık, VAR, değişiklik) · maç sonucu · maç istatistikleri · rakiple geçmiş (genel tablo, son 5 maç, iki takımın formu) · skor tahmini (boş tahmin, anket sonucu ya da kazanma ihtimali)
+- **Maç:** maç günü · ilk 11 (kadro, forma numaraları, yedekler) · anlık kart (gol, penaltı, kırmızı kart, ilk yarı, maç başladı, sakatlık, VAR, değişiklik) · maç sonucu (maçın oyuncusu isteğe bağlı) · maç istatistikleri · rakiple geçmiş (genel tablo, son 5 maç, iki takımın formu) · skor tahmini (boş tahmin, anket sonucu ya da kazanma ihtimali)
 - **Lig:** haftanın sonuçları · maç takvimi · puan tablosu · gol krallığı · haftanın 11'i
 - **Gündem:** son dakika · transfer (gerçekleşme ihtimali ölçeğiyle) · transfer özeti · söz · biliyor muydunuz / rekor · oyuncu karşılaştırma
 - **Basketbol:** maç sonucu, çeyrek skorları ve öne çıkan oyuncular
@@ -22,6 +22,7 @@ Spor sayfası için Instagram ve TikTok gönderileri hazırlayan editör. Tek do
 - Kendi yüklediğin logo her zaman önce gelir ve bütün şablonlarda kullanılır.
 - Bütün şablonlara isteğe bağlı arka plan fotoğrafı; fotoğrafın dikey konumu ve karartması ayarlanabilir. Transfer, son dakika, söz ve biliyor muydunuz kartlarında fotoğraf üstte durur ya da "Fotoğraf yerleşimi" ile tam arka plana alınır.
 - Marka: sayfa adı, kullanıcı adı, alt bilgi, marka rengi, kendi logon
+- Sağ üst etiket isteğe bağlı: "Sağ üst etiketi göster" kutucuğu kapatılınca görselde etiket çıkmaz.
 - Gönderi verilerinden hazırlanan açıklama metni ve hashtag'ler (Kopyala düğmesi)
 - Geri al (Ctrl+Z), örneğe dön, tarayıcıda otomatik kayıt
 - PNG olarak dışa aktarma
