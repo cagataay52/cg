@@ -1,0 +1,37 @@
+name: Site yayını
+
+# site/ klasörünü https://skoragi.web.app adresine gönderir (Firebase Hosting).
+# Anahtar saklamaz: Google, yalnız bu deponun main dalından gelen işe geçici izin verir (kurulum/firebase.sh).
+# Skor verisi yenilenince çalışması gerekmez; site veriyi GitHub Pages kopyasından okur.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "firebase.json"
+      - ".github/workflows/site-yayin.yml"
+  workflow_dispatch: # Actions sekmesinden elle çalıştırmak için
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: site-yayin
+  cancel-in-progress: false
+
+jobs:
+  yayinla:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/58818392048/locations/global/workloadIdentityPools/github/providers/github
+          service_account: site-yayin@skor-agi.iam.gserviceaccount.com
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          projectId: skor-agi
+          channelId: live
