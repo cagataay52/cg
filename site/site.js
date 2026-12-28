@@ -33,7 +33,8 @@ if (!LIG[lig]) lig = "superlig";
 window.claude?.hot?.snapshot?.(() => ({ t: TAH }));
 async function veriAl() {
  // editörün yarım saatte bir yenilenen dosyası: Pages kopyası ile depodaki kopyadan hangisi yeniyse o kullanılır
- const u = ["../skor-agi/veri/tff.json", "https://raw.githubusercontent.com/cagataay52/cg/main/skor-agi/veri/tff.json"];
+ const yan = /(^|\.)(github\.io|localhost)$/.test(location.hostname) ? ".." : "https://cagataay52.github.io/cg";
+ const u = [`${yan}/skor-agi/veri/tff.json`, "https://raw.githubusercontent.com/cagataay52/cg/main/skor-agi/veri/tff.json"];
  const s = await Promise.all(u.map((x) => fetch(x, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
  return s.filter((j) => j?.ligler?.superlig?.tablo?.length).sort((a, b) => String(b.guncel).localeCompare(String(a.guncel)))[0] || null;
 }

@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "site": "skoragi",
+    "public": "site",
+    "ignore": ["README.md", "**/.*"],
+    "headers": [
+      { "source": "/@(logo|ikon)/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+    ]
+  }
+}
