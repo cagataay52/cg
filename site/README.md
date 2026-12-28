@@ -9,4 +9,5 @@ Takipçilere açık site: https://skoragi.web.app/ (yedek adres: https://cagataa
 - Hesaplar: Instagram `skoragi`, TikTok `skor.agi`, X `skor_agi`. Adresler `index.html` içindeki "Bizi takip et" bölümünde; hesap adı değişirse orada (X için ayrıca `twitter:site` satırında) değiştirin.
 - Yeni bir takım lige çıkarsa `site.js` içindeki `TAKIM` listesine adını, kısaltmasını ve iki rengini ekleyin, logosunu `logo/` (480 px) ve `logo/k/` (96 px) klasörlerine aynı adla koyun. Logo bulunamazsa takım renginde kalkan çizilir.
 - Logolar editördeki `LOGO_URL` listesinden (Wikipedia) alındı ve küçültüldü. Kulüplerin tescilli markalarıdır.
+- Skor Ağı logosu `ikon/logo.svg` (işaret ve yazı) ve `ikon/isaret.svg` (yalnız işaret), rengi `#ff6200`. Sayfanın içindeki kopyası `index.html` başındaki `isaret` ve `yazi` çizimleridir.
 - `paylasim.png` bağlantı WhatsApp ya da X'te paylaşılınca çıkan görseldir.

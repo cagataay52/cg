@@ -94,7 +94,7 @@ function grafikCiz() {
  for (let v = 0; v <= mx; v += 10) s += `<path d="M${sol} ${y(v)}H${W - sag}" stroke="#2a2e37"/><text x="${sol - 8}" y="${y(v) + 5}" text-anchor="end">${v}</text>`;
  for (let i = adim; i <= N; i += adim) s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${i}${W < 900 ? "" : ". hafta"}</text>`;
  s += P.filter((p) => p !== one).map((p) => `<path d="${yol(p)}" fill="none" stroke="${P.indexOf(p) < 4 ? "#a5abb7" : "#434956"}" stroke-width="${P.indexOf(p) < 4 ? 2 : 1.5}" stroke-linejoin="round"/>`).join("");
- s += `<path d="${yol(one)}" fill="none" stroke="#ff7300" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(N)}" cy="${y(one.y[N])}" r="6" fill="#ff7300" stroke="#15171c" stroke-width="2"/>`;
+ s += `<path d="${yol(one)}" fill="none" stroke="#ff6200" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(N)}" cy="${y(one.y[N])}" r="6" fill="#ff6200" stroke="#15171c" stroke-width="2"/>`;
 s += et.map((q) => { const t = bilgi(q.p.ad), X = W - sag + 14; return `${t.dosya ? `<image href="${adres(t)}" x="${X}" y="${q.y - 14}" width="28" height="28"/>` : ""}<text class="${q.p === one ? "x" : "e"}" x="${X + 38}" y="${q.y + 8}">${q.p.y[N]}${dar ? "" : " " + esc(q.p.ad.toLocaleUpperCase("tr-TR"))}</text>`; }).join("");
  svg.innerHTML = s + `<g id="im"></g>`; G = { x, y, N, one, bir: P[0], W, sag };
  for (const b of $("#sec").children) b.setAttribute("aria-pressed", b.dataset.t === one.ad);
@@ -103,7 +103,7 @@ s += et.map((q) => { const t = bilgi(q.p.ad), X = W - sag + 14; return `${t.dosy
 }
 function ipucu(e) {
  if (!G) return; const r = $("#cizim").getBoundingClientRect(), i = Math.max(1, Math.min(G.N, Math.round(((e.clientX - r.left - G.x(0)) / (G.x(G.N) - G.x(0))) * G.N))), q = $("#ipucu"), d = [G.one, ...(G.one === G.bir ? [] : [G.bir])];
- $("#im").innerHTML = `<path d="M${G.x(i)} ${G.y(0)}V14" stroke="#f3f4f6" stroke-opacity=".5"/>` + d.map((p, j) => `<circle cx="${G.x(i)}" cy="${G.y(p.y[i])}" r="5" fill="${j ? "#a8aeba" : "#ff7300"}" stroke="#15171c" stroke-width="2"/>`).join("");
+ $("#im").innerHTML = `<path d="M${G.x(i)} ${G.y(0)}V14" stroke="#f3f4f6" stroke-opacity=".5"/>` + d.map((p, j) => `<circle cx="${G.x(i)}" cy="${G.y(p.y[i])}" r="5" fill="${j ? "#a8aeba" : "#ff6200"}" stroke="#15171c" stroke-width="2"/>`).join("");
  q.innerHTML = `<b>${i}. hafta sonunda</b>${d.map((p) => `${esc(p.ad)}: ${p.y[i]} puan`).join("<br>")}`; q.hidden = false;
  q.style.left = Math.max(0, Math.min(G.W - q.offsetWidth, G.x(i) + (i > G.N / 2 ? -q.offsetWidth - 14 : 14))) + "px";
 }

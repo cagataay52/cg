@@ -11,21 +11,22 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://skoragi.web.app/">
-<meta property="og:image" content="https://skoragi.web.app/paylasim.png">
+<meta property="og:image" content="https://skoragi.web.app/paylasim.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@skor_agi">
 <link rel="canonical" href="https://skoragi.web.app/">
 <meta name="theme-color" content="#0b0c0f">
-<link rel="icon" type="image/png" sizes="32x32" href="ikon/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="ikon/isaret.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="ikon/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="ikon/ikon-192.png">
-<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--or:#ff7300;--or2:#ffae1a;--bg:#0b0c0f;--p:#15171c;--p2:#21242c;--ln:#2a2e37;--ink:#f4f5f7;--mut:#a5abb7;--kir:#d3222f;--hf:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--g:linear-gradient(180deg,var(--or2),var(--or))}
+:root{color-scheme:dark;--or:#ff6200;--or2:#ffae1a;--bg:#0b0c0f;--p:#15171c;--p2:#21242c;--ln:#2a2e37;--ink:#f4f5f7;--mut:#a5abb7;--kir:#d3222f;--hf:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--g:linear-gradient(180deg,var(--or2),var(--or))}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:84px;scroll-behavior:smooth;background:var(--bg)}
@@ -42,7 +43,7 @@ a{color:inherit}button,select,input{font:inherit;color:inherit}img,svg{display:b
 .bas{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:22px}
 .alt{color:var(--mut)}
 .b{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border:0;border-radius:6px;background:var(--p2);font-weight:700;text-decoration:none;cursor:pointer}
-.b:hover{background:#2e323c}.b.d{background:var(--or);color:#120a03}.b.d:hover{background:#ff8a2b}.b:disabled{opacity:.4;cursor:default}
+.b:hover{background:#2e323c}.b.d{background:var(--or);color:#120a03}.b.d:hover{background:#ff7d2b}.b:disabled{opacity:.4;cursor:default}
 .b svg{width:20px;height:20px;flex:none}
 .seg{display:inline-flex;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .seg button{flex:none;min-height:44px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;font-weight:600;color:var(--mut);cursor:pointer}
@@ -54,8 +55,7 @@ select{min-height:46px;padding:0 12px;border-radius:6px;border:0;background:var(
 /* üst çubuk */
 header{position:sticky;top:0;z-index:9;background:var(--bg)}
 header .w{display:flex;align-items:center;gap:0 24px;min-height:64px}
-.marka{display:flex;align-items:center;gap:10px;text-decoration:none;font:italic 900 30px/1 var(--hf);white-space:nowrap}
-.marka svg{width:34px;height:34px}.marka span{color:var(--or)}
+.marka{display:flex;align-items:center;gap:12px;color:var(--or)}.mi{width:45px;height:36px}.my{width:112px;height:23px;margin-top:-4px}
 nav{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:auto}
 nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;font-weight:600;text-decoration:none;color:var(--mut)}nav a:hover{color:var(--ink)}
 #lig{background:var(--p2);border-radius:6px;padding:3px}#lig button{border:0;border-radius:4px;min-height:40px}#lig [aria-pressed=true]{background:var(--ink);color:#111216}
@@ -149,7 +149,7 @@ tr.sen td{background:#2a1a0c}
 .kt .nm{font:italic 900 10cqi/1.05 var(--hf);text-transform:uppercase;margin:5cqi 0 0}
 
 footer{padding-block:36px 48px;color:var(--mut)}footer .w{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
-footer .marka{color:var(--ink)}footer p{flex:1 1 420px;font-size:15px;max-width:74ch}
+footer .marka{flex-direction:column;gap:8px}footer .mi{width:90px;height:72px}footer .my{width:117px;height:24px;margin:0}footer p{flex:1 1 420px;font-size:15px;max-width:74ch}
 #hata{padding:40px 16px;text-align:center;font-weight:600}
 
 dialog{border:0;border-radius:10px;padding:0;width:min(640px,calc(100% - 24px));max-height:calc(100dvh - 32px);background:var(--p);color:var(--ink)}
@@ -164,7 +164,7 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
 @media(max-width:900px){
  html{scroll-padding-top:120px}
  header .w{flex-wrap:wrap;min-height:0;padding-top:8px}nav{order:3;width:calc(100% + 24px);margin:0 -12px}#lig{margin-left:auto}
- .marka{font-size:27px}.marka svg{width:30px;height:30px}
+ header .mi{width:40px;height:32px}header .my{width:98px;height:20px}header .marka{gap:9px}
  #kutu{grid-template-columns:repeat(var(--m),minmax(0,1fr))}
  .hs,.sy .w{grid-template-columns:minmax(0,1fr)}
 }
@@ -181,8 +181,9 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
 </style>
 </head>
 <body id="ust">
+<svg hidden aria-hidden="true"><symbol id="isaret" viewBox="273 212 478 383"><path fill="currentColor" fill-rule="evenodd" d="M319 212H566L518 318H455L468 288H348V363H504L549 408V549L503 595H273V474H348V519H474V439H319L273 394V258ZM593 212H751V595H676V462H574V410C574 400 570 393 563 387H676V288H560Z"/></symbol><symbol id="yazi" viewBox="203 625 618 127"><path fill="currentColor" fill-rule="evenodd" d="M223 655H261A17 17 0 0 1 278 672V684.5H256V676.5A2.5 2.5 0 0 0 253.5 674H231.5A2.5 2.5 0 0 0 229 676.5V683C229 686 231 687.8 234 688.5L264 695.8C275 698.5 280 705 280 716V733A17 17 0 0 1 263 750H223A17 17 0 0 1 206 733V718.5H228.5V728A2.5 2.5 0 0 0 231 730.5H254A2.5 2.5 0 0 0 256.5 728V720C256.5 717 255 714.5 252 713.7L221 706.2C211 703.7 206 698 206 687V672A17 17 0 0 1 223 655ZM296 655H319V697.5L350.7 655H377L348.5 692L379 750H354L332.8 709.8L319 726V750H296ZM403 655H446A17 17 0 0 1 463 672V733A17 17 0 0 1 446 750H403A17 17 0 0 1 386 733V672A17 17 0 0 1 403 655ZM410.5 674A2.5 2.5 0 0 0 408 676.5V727.5A2.5 2.5 0 0 0 410.5 730H437.5A2.5 2.5 0 0 0 440 727.5V676.5A2.5 2.5 0 0 0 437.5 674ZM480 655H539A17 17 0 0 1 556 672V697C556 707 551 713 542.5 715L560 750H535L519 716H503V750H480ZM503 674V697.5H530.5A2.5 2.5 0 0 0 533 695V676.5A2.5 2.5 0 0 0 530.5 674ZM629.5 655H660.7L693 750H668L661 730H628L621.3 750H597ZM644.3 673L632.5 710.5H656.3ZM718 655H761A17 17 0 0 1 778 672V686H755V676.5A2.5 2.5 0 0 0 752.5 674H726.5A2.5 2.5 0 0 0 724 676.5V727.5A2.5 2.5 0 0 0 726.5 730H752.5A2.5 2.5 0 0 0 755 727.5V715H738V696H778V733A17 17 0 0 1 761 750H718A17 17 0 0 1 701 733V672A17 17 0 0 1 718 655ZM714 626H731V629.5C731 633 733 634.5 736 634.5H742C745 634.5 747 633 747 629.5V626H764C764 640 756 647.5 745 647.5H733C722 647.5 714 640 714 626ZM794 655H818V750H794Z"/></symbol></svg>
 <header><div class="w">
- <a class="marka" href="#ust" aria-label="Skor Ağı, sayfanın başı"><svg viewBox="0 0 34 34" aria-hidden="true"><clipPath id="mk"><rect width="34" height="34" rx="8"/></clipPath><g clip-path="url(#mk)"><path fill="#ff7300" d="M0 0h34v34H0z"/><path d="M-9 0l34 34M0 0l34 34M9 0l34 34M-18 0l34 34M43 0L9 34M34 0L0 34M25 0L-9 34M52 0L18 34" stroke="#fff" stroke-width="1.7"/></g></svg>SKOR&nbsp;<span style="margin-left:-10px">AĞI</span></a>
+ <a class="marka" href="#ust" aria-label="Skor Ağı, sayfanın başı"><svg class="mi" aria-hidden="true"><use href="#isaret"/></svg><svg class="my" aria-hidden="true"><use href="#yazi"/></svg></a>
  <nav aria-label="Bölümler"><a href="#maclar">Maçlar</a><a href="#puan">Puan durumu</a><a href="#golcu">Gol krallığı</a><a href="#yaris">Zirve yarışı</a><a href="#hesap">Puan hesabı</a><a href="#sayfa">Sayfamız</a></nav>
  <div class="seg" id="lig" role="group" aria-label="Lig"><button data-v="superlig">Süper Lig</button><button data-v="birlig">1. Lig</button></div>
 </div></header>
@@ -227,7 +228,7 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
  <div id="kartlar" tabindex="0" aria-label="Sayfadaki kartlardan örnekler"></div>
 </div></section>
 </main>
-<footer><div class="w"><a class="marka" href="#ust">SKOR&nbsp;<span style="margin-left:-10px">AĞI</span></a><p>Skorlar, puanlar ve goller tff.org'dan alınır. <span id="zaman"></span> Skor Ağı bağımsız bir futbol sayfasıdır; TFF'nin ya da kulüplerin resmî sitesi değildir. Logolar kulüplerin tescilli markalarıdır.</p></div></footer>
+<footer><div class="w"><a class="marka" href="#ust" aria-label="Skor Ağı, sayfanın başı"><svg class="mi" aria-hidden="true"><use href="#isaret"/></svg><svg class="my" aria-hidden="true"><use href="#yazi"/></svg></a><p>Skorlar, puanlar ve goller tff.org'dan alınır. <span id="zaman"></span> Skor Ağı bağımsız bir futbol sayfasıdır; TFF'nin ya da kulüplerin resmî sitesi değildir. Kulüp logoları kulüplerin tescilli markalarıdır.</p></div></footer>
 <dialog id="pencere" aria-labelledby="tkm-ad"><div id="tkm"></div></dialog>
 <script src="site.js"></script>
 </body>
