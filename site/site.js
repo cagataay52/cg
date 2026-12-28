@@ -31,12 +31,11 @@ const LIG = { superlig: { ad: "Süper Lig", yer: [[4, "A", "Avrupa kupaları"], 
 let V = null, L = null, lig = oku("lig", "superlig"), tur = "genel", hafta = 1, secili = "", mac = 0, TAH = { ...oku("tahmin", {}), ...(window.claude?.hot?.data?.t || {}) };
 if (!LIG[lig]) lig = "superlig";
 window.claude?.hot?.snapshot?.(() => ({ t: TAH }));
-async function veriAl() {
- // editörün yarım saatte bir yenilenen dosyası: Pages kopyası ile depodaki kopyadan hangisi yeniyse o kullanılır
- const yan = /(^|\.)(github\.io|localhost)$/.test(location.hostname) ? ".." : "https://cagataay52.github.io/cg";
- const u = [`${yan}/skor-agi/veri/tff.json`, "https://raw.githubusercontent.com/cagataay52/cg/main/skor-agi/veri/tff.json"];
- const s = await Promise.all(u.map((x) => fetch(x, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
- return s.filter((j) => j?.ligler?.superlig?.tablo?.length).sort((a, b) => String(b.guncel).localeCompare(String(a.guncel)))[0] || null;
+// editörün yarım saatte bir yenilenen dosyaları: Pages kopyası ile depodaki kopyadan hangisi yeniyse o kullanılır
+const VERI = [(/(^|\.)(github\.io|localhost)$/.test(location.hostname) ? ".." : "https://cagataay52.github.io/cg") + "/skor-agi/veri/", "https://raw.githubusercontent.com/cagataay52/cg/main/skor-agi/veri/"];
+async function dosyaAl(ad, uygun) {
+ const s = await Promise.all(VERI.map((k) => fetch(k + ad, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+ return s.filter((x) => x && uygun(x)).sort((a, b) => String(b.guncel).localeCompare(String(a.guncel)))[0] || null;
 }
 function hazirla(j) { // ham lig -> sitenin kullandığı biçim
  const ad = (x) => { const t = takim(x); adla[t.ad] = t; return t.ad; }, prog = new Map((j.program || []).map((m) => [m.id, m]));
@@ -84,6 +83,31 @@ function tabloCiz() {
  for (const b of $("#tur").children) b.setAttribute("aria-pressed", b.dataset.v === tur);
 }
 let G = null;
+/* transferler: skor-agi/veri/transfer.json (kaynak Vikipedi). O ligin verisi yoksa bölüm gizli kalır */
+let TR = null, trTakim = "", trYon = "gelen", trHep = {};
+const DONEM = { ac: Date.UTC(2027, 0, 1), kapa: Date.UTC(2027, 1, 5) }; // TFF: 2026-2027 ikinci transfer ve tescil dönemi
+const OK_IKON = (g) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${g ? "M3 12h12M10 7l5 5-5 5M20 4v16" : "M9 12h12M16 7l5 5-5 5M4 4v16"}"/></svg>`;
+function transferKur() {
+ const T = TR?.ligler?.[lig]?.takimlar, B = {}; for (const [k, v] of Object.entries(T || {})) { const t = takim(k); if (L.tablo.some((x) => x.ad === t.ad)) B[t.ad] = v; }
+ const var_ = Object.keys(B).length > 0; L.tr = B; $("#transfer").hidden = !var_; $("nav .trn").hidden = !var_; if (!var_) return;
+ const sen = oku("takim", ""), E = L.tablo.map((t) => t.ad).filter((a) => !B[a]), S = L.tablo.map((t) => t.ad).filter((a) => B[a]); trTakim = B[sen] ? sen : S[0]; trHep = {};
+ $("#tr-sec").innerHTML = S.map((a) => `<button type="button" data-t="${esc(a)}" aria-label="${esc(a)}" title="${esc(a)}">${logo(a)}</button>`).join("");
+ const g = Date.now() + 108e5, k = (t) => gunKisa(t);
+ $("#tr-a").textContent = g < DONEM.ac ? `Ara transfer dönemi ${k(DONEM.ac)} - ${k(DONEM.kapa)} arasında.` : g < DONEM.kapa + 864e5 ? `Ara transfer dönemi açık, son gün ${k(DONEM.kapa)}.` : "Transfer dönemi kapandı.";
+ const u = /^https:\/\/tr\.wikipedia\.org\//.test(TR.ligler[lig].kaynak) ? TR.ligler[lig].kaynak : "https://tr.wikipedia.org/";
+ $("#tr-k").innerHTML = `Kaynak: <a href="${esc(u)}" target="_blank" rel="noopener">Vikipedi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Gönüllüler yazar; geç ya da eksik olabilir.${E.length ? ` Listesi henüz boş takımlar: ${esc(E.join(", "))}.` : ""}`;
+ transferCiz();
+}
+function transferCiz() {
+ const T = L.tr[trTakim]; $("#tr-ad").textContent = trTakim; const Y = $("#tr-yon").children;
+ const satir = (x, g) => { const t = x.kulup ? takim(x.kulup) : null, d = t?.dosya; if (d) adla[t.ad] = t;
+  return `<li>${d ? logo(t.ad) : OK_IKON(g)}<p>${esc(x.ad)}<small>${esc([d && !/U-?\d\d/.test(x.kulup) ? t.ad : x.kulup, x.not].filter(Boolean).join(", "))}</small></p>${x.bedel ? `<b class="${/\d/.test(x.bedel) ? "pr" : ""}">${esc(x.bedel)}</b>` : "<b></b>"}</li>`; };
+ const liste = (k, ad) => { const X = T[k] || [], n = trHep[k] ? X.length : 8; return `<div><h4>${ad}<i>${X.length}</i></h4>${X.length ? `<ul>${X.slice(0, n).map((x) => satir(x, k === "gelen")).join("")}</ul>` : `<p class="bs">Kayıt yok.</p>`}${X.length > n ? `<button class="b" type="button" data-hep="${k}">${X.length - n} transfer daha</button>` : ""}</div>`; };
+ $("#tr-liste").className = trYon; $("#tr-liste").innerHTML = liste("gelen", "Gelenler") + liste("giden", "Gidenler");
+ Y[0].textContent = `Gelenler (${(T.gelen || []).length})`; Y[1].textContent = `Gidenler (${(T.giden || []).length})`;
+ for (const b of Y) b.setAttribute("aria-pressed", b.dataset.v === trYon);
+ for (const b of $("#tr-sec").children) { const s = b.dataset.t === trTakim; b.setAttribute("aria-pressed", s); if (s) $("#tr-sec").scrollTo({ left: b.offsetLeft - ($("#tr-sec").clientWidth - b.offsetWidth) / 2 }); }
+}
 function grafikCiz() {
  const svg = $("#cizim"), W = svg.clientWidth, H = svg.clientHeight; if (!L || !W) return;
  const N = L.son, P = L.tablo.map((t) => { const y = Array(N + 1).fill(0); for (const m of L.M[t.ad] || []) if (m.n <= N) y[m.n] += m.a > m.y ? 3 : m.a === m.y ? 1 : 0; for (let i = 1; i <= N; i++) y[i] += y[i - 1]; return { ad: t.ad, y }; });
@@ -155,12 +179,13 @@ function ligCiz() {
  for (const b of $("#lig").children) b.setAttribute("aria-pressed", b.dataset.v === lig);
  $("#h-sec").innerHTML = L.H.map((h, i) => `<option value="${i + 1}">${i + 1}. hafta</option>`).join("");
  $("#sec").innerHTML = L.tablo.map((t) => `<button type="button" data-t="${esc(t.ad)}" title="${esc(t.ad)}" aria-label="${esc(t.ad)}">${logo(t.ad)}</button>`).join("");
- macCiz(); tabloCiz(); grafikCiz(); golCiz(); hesapKur(); kartCiz();
+ macCiz(); tabloCiz(); grafikCiz(); golCiz(); transferKur(); hesapKur(); kartCiz();
 }
 async function basla() {
- $("#hata").hidden = true; V = await veriAl(); if (!V) { $("#hata").hidden = false; return; }
+ $("#hata").hidden = true; V = await dosyaAl("tff.json", (x) => x.ligler?.superlig?.tablo?.length); if (!V) { $("#hata").hidden = false; return; }
  const d = new Date(V.guncel); if (!isNaN(d)) $("#zaman").textContent = `Son veri: ${d.toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })}.`;
  ligCiz();
+ TR = await dosyaAl("transfer.json", (x) => x.ligler); transferKur();
 }
 
 /* ---------- olaylar ---------- */
@@ -176,6 +201,9 @@ const haftaGit = (n) => { if (!L) return; hafta = Math.max(1, Math.min(L.H.lengt
 $("#h-geri").addEventListener("click", () => haftaGit(hafta - 1)); $("#h-ileri").addEventListener("click", () => haftaGit(hafta + 1));
 $("#h-sec").addEventListener("change", (e) => haftaGit(+e.target.value));
 $("#sec").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) { secili = b.dataset.t; grafikCiz(); } });
+$("#tr-sec").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) { trTakim = b.dataset.t; trHep = {}; transferCiz(); } });
+$("#tr-yon").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { trYon = b.dataset.v; transferCiz(); } });
+$("#tr-liste").addEventListener("click", (e) => { const b = e.target.closest("[data-hep]"); if (b) { trHep[b.dataset.hep] = 1; transferCiz(); } });
 $("#kutu").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (!b) return; mac = +b.dataset.id; sahneCiz(); if ($("#sahne").getBoundingClientRect().bottom < 200) $("#sahne").scrollIntoView({ block: "center" }); });
 $("#cizim").addEventListener("pointermove", ipucu); $("#cizim").addEventListener("pointerdown", ipucu);
 const ipucuSil = () => { $("#ipucu").hidden = true; const g = $("#im"); if (g) g.innerHTML = ""; };
@@ -195,7 +223,7 @@ $("#t-kopya").addEventListener("click", async (e) => {
 let gw = 0; const grafikG = new ResizeObserver(() => { const w = $("#cizim").clientWidth; if (w !== gw) { gw = w; grafikCiz(); } }); grafikG.observe($("#cizim"));
 /* telefondaki alt menüde bulunulan bölüm işaretlenir */
 {
- const A = new Map([["maclar", "ust"], ["puan", "puan"], ["golcu", "golcu"], ["yaris", "yaris"], ["hesap", "hesap"]].map(([b, l]) => [b, $(`nav a[href="#${l}"]`)]));
+ const A = new Map([["maclar", "ust"], ["puan", "puan"], ["golcu", "golcu"], ["transfer", "transfer"], ["yaris", "yaris"], ["hesap", "hesap"]].map(([b, l]) => [b, $(`nav a[href="#${l}"]`)]));
  const isaretle = (id) => { for (const [b, a] of A) b === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); };
  const goz = new IntersectionObserver((E) => { for (const e of E) if (e.isIntersecting) isaretle(e.target.id); }, { rootMargin: "-40% 0px -59% 0px" });
  for (const b of [...A.keys(), "sayfa"]) goz.observe($("#" + b)); isaretle("maclar");

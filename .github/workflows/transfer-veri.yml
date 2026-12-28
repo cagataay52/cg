@@ -1,0 +1,45 @@
+name: Transfer verisi
+
+# Süper Lig transferlerini Vikipedi'den okur, skor-agi/veri/transfer.json dosyasına yazar.
+# Sitedeki "Transferler" bölümü bu dosyayı kullanır. Vikipedi'yi yormamak için günde üç kez çalışır.
+on:
+  schedule:
+    - cron: "27 7,13,19 * * *" # Türkiye saatiyle 10.27, 16.27 ve 22.27
+  workflow_dispatch: # Actions sekmesinden elle çalıştırmak için
+  push:
+    branches: [main]
+    paths:
+      - "skor-agi/veri/transfer-cek.mjs"
+      - ".github/workflows/transfer-veri.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: transfer-veri
+  cancel-in-progress: false
+
+jobs:
+  cek:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vikipedi'den oku
+        run: node skor-agi/veri/transfer-cek.mjs
+      - name: Değiştiyse kaydet
+        run: |
+          git add skor-agi/veri/transfer.json
+          if git diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Transfer verisi güncellendi"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
