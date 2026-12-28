@@ -1,7 +1,9 @@
 # Skor Ağı web sitesi
 
-Takipçilere açık site: https://cagataay52.github.io/cg/site/
+Takipçilere açık site: https://skoragi.web.app/ (yedek adres: https://cagataay52.github.io/cg/site/)
 
+- `site/` klasöründe bir şey değişip `main` dalına gelince "Site yayını" işi yeni adrese gönderir. Ayarlar `firebase.json`, ilk kurulum `kurulum/firebase.sh` dosyasında.
+- Google'ın ücretsiz planında aylık veri sınırı var; aşılırsa yedek adres çalışmaya devam eder.
 - `index.html` sayfa ve görünüm, `site.js` veri, çizimler ve etkileşim. Kurulum ya da derleme gerekmez.
 - Veri `../skor-agi/veri/tff.json` dosyasından gelir. "TFF verisi" işi bu dosyayı yeniledikçe site de yenilenir.
 - Hesaplar: Instagram `skoragi`, TikTok `skor.agi`, X `skor_agi`. Adresler `index.html` içindeki "Bizi takip et" bölümünde; hesap adı değişirse orada (X için ayrıca `twitter:site` satırında) değiştirin.
