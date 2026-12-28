@@ -179,7 +179,7 @@ $("#cizim").addEventListener("pointerleave", () => { $("#ipucu").hidden = true; 
 $("#tahmin").addEventListener("input", (e) => { const i = e.target; if (!i.dataset.m) return; i.value = i.value.replace(/\D/g, ""); (TAH[i.dataset.m] ||= ["", ""])[+i.dataset.i] = i.value; yaz("tahmin", TAH); hesapla(); });
 $("#t-sil").addEventListener("click", () => { for (const m of sonraki()) delete TAH[m.id]; yaz("tahmin", TAH); hesapKur(); });
 $("#t-kopya").addEventListener("click", async (e) => {
- const b = e.currentTarget, Y = yazili(), m = `${L.ad} ${Y[0].n}. hafta tahminim:\n${Y.map((x) => `${x.ev} ${x.es}-${x.ds} ${x.dep}`).join("\n")}\n${$("#hsonuc").textContent}\n@skoragi`;
+ const b = e.currentTarget, Y = yazili(), m = `${L.ad} ${Y[0].n}. hafta tahminim:\n${Y.map((x) => `${x.ev} ${x.es}-${x.ds} ${x.dep}`).join("\n")}\n${$("#hsonuc").textContent}\nSkor Ağı: https://cagataay52.github.io/cg/site/`;
  try { await navigator.clipboard.writeText(m); b.textContent = "Kopyalandı"; } catch (er) { b.textContent = "Kopyalanamadı"; } setTimeout(() => (b.textContent = "Tahminimi kopyala"), 2000);
 });
 
