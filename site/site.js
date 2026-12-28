@@ -62,7 +62,8 @@ function sahneCiz() {
  const yan = (ad, s) => `<div class="tm ${s}">${logo(ad, 1)}<h3>${esc(ad)}</h3><p>${yer(ad)}</p></div>`, S = $("#sahne");
  S.style.setProperty("--a", renk(m.ev)); S.style.setProperty("--b", renk(m.dep));
  S.innerHTML = `${yan(m.ev, "ev")}<div class="sr${o ? "" : " u"}"><p>${m.gun ? esc(gunAd(m.gun)) : o ? "" : "Tarih henüz açıklanmadı"}</p><b>${o ? `${m.es}<i>-</i>${m.ds}` : esc(m.saat || "VS")}</b><p>${esc(o && m.saat ? m.saat : "")}${m.stad ? `<br>${esc(m.stad)}` : ""}</p></div>${yan(m.dep, "dep")}`;
- const d = m.gol[0].length + m.gol[1].length + m.kk[0].length + m.kk[1].length; const f = (ad) => `<div>Son 5 maç<br>${form((L.M[ad] || []).slice(-5))}</div>`; $("#olay").hidden = !d && o; $("#olay").innerHTML = d ? golcu(m, 0) + golcu(m, 1) : o ? "" : f(m.ev) + f(m.dep);
+ const d = m.gol[0].length + m.gol[1].length + m.kk[0].length + m.kk[1].length; const f = (ad) => `<div>Son 5 maç<br>${form((L.M[ad] || []).slice(-5))}</div>`; const ne = [m.gun ? gunAd(m.gun) : o ? "" : "Tarih henüz açıklanmadı", o && m.saat, m.stad].filter(Boolean).join(", ");
+ $("#olay").hidden = !d && o && !ne; $("#olay").classList.toggle("bos", !d && o); $("#olay").innerHTML = `<p class="ne">${esc(ne)}</p>` + (d ? golcu(m, 0) + golcu(m, 1) : o ? "" : f(m.ev) + f(m.dep));
  for (const b of $("#kutu").children) b.setAttribute("aria-pressed", +b.dataset.id === mac);
 }
 function macCiz() {
@@ -77,7 +78,8 @@ function tabloCiz() {
  const sec = { ic: (M) => M.filter((m) => m.ic), dis: (M) => M.filter((m) => !m.ic), son: (M) => M.slice(-5) }[tur];
  const T = sec ? sirala(L.tablo.map((t) => topla(t.ad, sec(L.M[t.ad] || [])))) : L.tablo, Y = sec ? [] : LIG[lig].yer, sen = oku("takim", "");
  $("#tablo").innerHTML = T.map((t, i) => { const M = L.M[t.ad] || [], y = Y.find((x) => i < x[0]);
-  return `<tr class="${t.ad === sen ? "sen" : ""}"><td class="name"><button class="tk" data-t="${esc(t.ad)}"><i class="no ${y ? y[1] : ""}">${i + 1}</i>${logo(t.ad)}<span>${esc(t.ad)}</span></button></td><td>${t.o}</td><td>${t.g}</td><td>${t.b}</td><td>${t.m}</td><td>${arti(t.av)}</td><td class="p">${t.p}</td><td style="white-space:nowrap">${t.a}-${t.y}</td><td>${form((sec && tur !== "son" ? sec(M) : M).slice(-5))}</td></tr>`; }).join("");
+  return `<tr class="${t.ad === sen ? "sen" : ""}"><td class="name"><button class="tk" data-t="${esc(t.ad)}"><i class="no ${y ? y[1] : ""}">${i + 1}</i>${logo(t.ad)}<span>${esc(t.ad)}</span></button></td><td class="a">${t.o}</td><td class="a">${t.g}</td><td class="a">${t.b}</td><td class="a">${t.m}</td><td>${arti(t.av)}</td><td class="p">${t.p}</td><td class="g">${t.a}-${t.y}</td><td class="f">${form((sec && tur !== "son" ? sec(M) : M).slice(-5))}</td></tr>`; }).join("");
+ $("#tb").className = tur;
  $("#anah").innerHTML = Y.filter((y) => y[1]).map((y) => `<span><i class="no ${y[1]}"></i>${y[2]}</span>`).join("") + "<span>Takıma basınca sezon karnesi açılır.</span>";
  for (const b of $("#tur").children) b.setAttribute("aria-pressed", b.dataset.v === tur);
 }
@@ -97,7 +99,7 @@ function grafikCiz() {
  s += `<path d="${yol(one)}" fill="none" stroke="#ff6200" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(N)}" cy="${y(one.y[N])}" r="6" fill="#ff6200" stroke="#15171c" stroke-width="2"/>`;
 s += et.map((q) => { const t = bilgi(q.p.ad), X = W - sag + 14; return `${t.dosya ? `<image href="${adres(t)}" x="${X}" y="${q.y - 14}" width="28" height="28"/>` : ""}<text class="${q.p === one ? "x" : "e"}" x="${X + 38}" y="${q.y + 8}">${q.p.y[N]}${dar ? "" : " " + esc(q.p.ad.toLocaleUpperCase("tr-TR"))}</text>`; }).join("");
  svg.innerHTML = s + `<g id="im"></g>`; G = { x, y, N, one, bir: P[0], W, sag };
- for (const b of $("#sec").children) b.setAttribute("aria-pressed", b.dataset.t === one.ad);
+ for (const b of $("#sec").children) { const s = b.dataset.t === one.ad; b.setAttribute("aria-pressed", s); if (s) $("#sec").scrollTo({ left: b.offsetLeft - ($("#sec").clientWidth - b.offsetWidth) / 2 }); }
  const sr = L.tablo.findIndex((t) => t.ad === one.ad), f = L.tablo[0].p - L.tablo[sr].p;
  $("#yaris-b").textContent = sr ? (f ? `${one.ad} zirvenin ${f} puan gerisinde` : `${one.ad} liderle aynı puanda`) : `${one.ad} ${L.tablo[0].p} puanla zirvede`;
 }
@@ -139,13 +141,13 @@ function kartCiz() {
 }
 function takimAc(ad) {
  const i = L.tablo.findIndex((t) => t.ad === ad), t = L.tablo[i], M = L.M[ad] || [], ic = topla(ad, M.filter((m) => m.ic)), dis = topla(ad, M.filter((m) => !m.ic)), sn = L.H.flat().filter((m) => m.es == null && (m.ev === ad || m.dep === ad)).slice(0, 4), sen = oku("takim", "") === ad;
- $("#tkm").innerHTML = `<div class="tb" style="--a:${renk(ad)}">${logo(ad, 1)}<h3 id="tkm-ad">${esc(ad)}</h3><button class="b" data-kapat type="button">Kapat</button></div><div class="ti">
+ $("#tkm").innerHTML = `<div class="tb" style="--a:${renk(ad)}">${logo(ad, 1)}<h3 id="tkm-ad">${esc(ad)}</h3><button class="b kp" data-kapat type="button" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ti">
  <div class="ra">${[[i + 1 + ".", "sıra"], [t.p, "puan"], [t.a, "attığı gol"], [t.y, "yediği gol"]].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("")}</div>
  <div><h4>Hafta hafta sonuçlar</h4>${form(M)}</div>
- <div><h4>İç saha ve deplasman</h4><ul>${[["İç saha", ic], ["Deplasman", dis]].map(([a, o]) => `<li>${a}: ${o.p} puan<small>${o.g} galibiyet, ${o.b} beraberlik, ${o.m} mağlubiyet</small></li>`).join("")}</ul></div>
+ <div><h4>İç saha ve deplasman</h4><ul>${[["İç saha", ic], ["Deplasman", dis]].map(([a, o]) => `<li class="cs">${a}: ${o.p} puan<small>${o.g} galibiyet, ${o.b} beraberlik, ${o.m} mağlubiyet</small></li>`).join("")}</ul></div>
  ${sn.length ? `<div><h4>Sıradaki maçlar</h4><ul>${sn.map((m) => { const e = m.ev === ad, r = e ? m.dep : m.ev; return `<li>${logo(r)}${esc(r)}<small>${m.n}. hafta, ${e ? "iç saha" : "deplasman"}</small></li>`; }).join("")}</ul></div>` : ""}
  <button class="b ${sen ? "" : "d"}" data-sen="${esc(ad)}" type="button">${sen ? "Takımım olmaktan çıkar" : "Takımım olarak seç"}</button></div>`;
- const p = $("#pencere"); if (!p.open) p.showModal();
+ const p = $("#pencere"); if (!p.open) p.showModal(); p.scrollTop = 0;
 }
 function ligCiz() {
  L = hazirla(V.ligler[lig]?.tablo?.length ? V.ligler[lig] : V.ligler.superlig); hafta = L.bu;
@@ -176,14 +178,27 @@ $("#h-sec").addEventListener("change", (e) => haftaGit(+e.target.value));
 $("#sec").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) { secili = b.dataset.t; grafikCiz(); } });
 $("#kutu").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (!b) return; mac = +b.dataset.id; sahneCiz(); if ($("#sahne").getBoundingClientRect().bottom < 200) $("#sahne").scrollIntoView({ block: "center" }); });
 $("#cizim").addEventListener("pointermove", ipucu); $("#cizim").addEventListener("pointerdown", ipucu);
-$("#cizim").addEventListener("pointerleave", () => { $("#ipucu").hidden = true; const g = $("#im"); if (g) g.innerHTML = ""; });
-$("#tahmin").addEventListener("input", (e) => { const i = e.target; if (!i.dataset.m) return; i.value = i.value.replace(/\D/g, ""); (TAH[i.dataset.m] ||= ["", ""])[+i.dataset.i] = i.value; yaz("tahmin", TAH); hesapla(); });
+const ipucuSil = () => { $("#ipucu").hidden = true; const g = $("#im"); if (g) g.innerHTML = ""; };
+$("#cizim").addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") ipucuSil(); }); /* dokunmada parmak kalkınca kutu ekranda kalır */
+document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#cizim")) ipucuSil(); });
+const TEL = matchMedia("(pointer:coarse)").matches, PAYLAS = TEL && !!navigator.share; if (PAYLAS) $("#t-kopya").textContent = "Tahminimi paylaş";
+$("#tahmin").addEventListener("input", (e) => { const i = e.target; if (!i.dataset.m) return; i.value = i.value.replace(/\D/g, ""); (TAH[i.dataset.m] ||= ["", ""])[+i.dataset.i] = i.value; yaz("tahmin", TAH); hesapla();
+ if (TEL && i.value.length === 1 && String(e.inputType).startsWith("insert")) { const K = [...$("#tahmin").querySelectorAll("input")], s = K[K.indexOf(i) + 1]; if (s && !s.value) s.focus(); } });
+$("#tahmin").addEventListener("focusin", (e) => { if (e.target.dataset.m) e.target.select(); });
 $("#t-sil").addEventListener("click", () => { for (const m of sonraki()) delete TAH[m.id]; yaz("tahmin", TAH); hesapKur(); });
 $("#t-kopya").addEventListener("click", async (e) => {
  const b = e.currentTarget, Y = yazili(), m = `${L.ad} ${Y[0].n}. hafta tahminim:\n${Y.map((x) => `${x.ev} ${x.es}-${x.ds} ${x.dep}`).join("\n")}\n${$("#hsonuc").textContent}\nSkor Ağı: https://skoragi.web.app/`;
+ if (PAYLAS) { try { await navigator.share({ text: m }); } catch (er) { /* vazgeçildi */ } return; }
  try { await navigator.clipboard.writeText(m); b.textContent = "Kopyalandı"; } catch (er) { b.textContent = "Kopyalanamadı"; } setTimeout(() => (b.textContent = "Tahminimi kopyala"), 2000);
 });
 
 let gw = 0; const grafikG = new ResizeObserver(() => { const w = $("#cizim").clientWidth; if (w !== gw) { gw = w; grafikCiz(); } }); grafikG.observe($("#cizim"));
+/* telefondaki alt menüde bulunulan bölüm işaretlenir */
+{
+ const A = new Map([["maclar", "ust"], ["puan", "puan"], ["golcu", "golcu"], ["yaris", "yaris"], ["hesap", "hesap"]].map(([b, l]) => [b, $(`nav a[href="#${l}"]`)]));
+ const isaretle = (id) => { for (const [b, a] of A) b === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); };
+ const goz = new IntersectionObserver((E) => { for (const e of E) if (e.isIntersecting) isaretle(e.target.id); }, { rootMargin: "-40% 0px -59% 0px" });
+ for (const b of [...A.keys(), "sayfa"]) goz.observe($("#" + b)); isaretle("maclar");
+}
 basla();
 }
