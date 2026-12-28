@@ -53,7 +53,7 @@ a,button,select,input{touch-action:manipulation;-webkit-tap-highlight-color:tran
 .seg{display:inline-flex;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .seg button{flex:none;min-height:44px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;font-weight:600;color:var(--mut);cursor:pointer}
 @media(hover:hover){.seg button:hover{color:var(--ink)}}.seg button[aria-pressed=true]{color:var(--ink);border-color:var(--or)}
-select{min-height:46px;padding:0 12px;border-radius:6px;border:0;background:var(--p2);font-size:16px;font-weight:700}
+select{-webkit-appearance:none;appearance:none;height:46px;margin:0;padding:0 36px 0 14px;border-radius:6px;border:0;background:var(--p2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23a5abb7' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") right 14px center/12px 8px no-repeat;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer}
 .lg{flex:none;width:28px;height:28px;object-fit:contain}
 .scroll{overflow-x:auto}
 
@@ -65,6 +65,8 @@ nav{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:auto}
 nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;font-weight:600;text-decoration:none;color:var(--mut)}@media(hover:hover){nav a:hover{color:var(--ink)}}
 nav svg,.ks{display:none}
 #lig{flex:none;background:var(--p2);border-radius:6px;padding:3px}#lig button{border:0;border-radius:4px;min-height:44px}#lig [aria-pressed=true]{background:var(--ink);color:#111216}
+
+main{overflow-x:hidden;overflow-x:clip}
 
 /* maç sahnesi */
 #sahne{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(118px,23vw,320px) minmax(0,1fr);min-height:clamp(320px,37vw,500px);overflow:hidden;isolation:isolate;background:var(--bg)}
@@ -130,7 +132,7 @@ tr.sen td{background:#2a1a0c}
 .hs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .ty{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px minmax(0,1fr);gap:8px;align-items:center;min-height:68px;border-top:1px solid var(--ln);font-weight:700;line-height:1.15}
 .ty:first-child{border:0}.ty label{display:flex;align-items:center;gap:10px}.ty label:first-child{justify-content:flex-end;text-align:right}.ty .lg{width:36px;height:36px}
-.ty input{width:54px;height:52px;text-align:center;border:2px solid transparent;border-radius:6px;background:var(--p2);font:italic 900 30px/1 var(--hf);padding:0}
+.ty input{-webkit-appearance:none;appearance:none;margin:0;width:54px;height:52px;text-align:center;border:2px solid transparent;border-radius:6px;background:var(--p2);font:italic 900 30px/1 var(--hf);padding:0}
 .ty input:focus{border-color:var(--or);outline:0}
 .dg{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 #hsonuc{font:italic 900 clamp(26px,2.8vw,36px)/1.05 var(--hf);text-transform:uppercase;color:var(--or2);margin-bottom:14px;text-wrap:balance}
@@ -193,8 +195,8 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
  #sahne{min-height:290px}
  .sr p{display:none}.sr::before{transform:skewX(-8deg)}.tm{padding:18px 6px 20px;gap:4px}.tm h3{font-size:clamp(16px,5.1vw,24px);overflow-wrap:normal}.tm p{font-size:13px}.tm.ev{padding-right:16px}.tm.dep{padding-left:10px}
  #olay{font-size:14px;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);padding-block:12px}#olay .ne{display:block}#olay .ne:not(:last-child){margin-bottom:8px}#olay.bos{display:grid}
- .hf{width:100%}#h-sec{flex:1;text-align:center;text-align-last:center}
- .scroll{overflow:visible}#tb .g,#tb .f,#tb.son .a{display:none}#tb.son .f{display:table-cell}#tb.son td.p,#tb.son th[title=Puan]{padding-right:10px}#tb .f{padding-right:0}
+ .hf{width:100%}#h-sec{flex:1;padding-left:36px;text-align:center;text-align-last:center}
+ #tb .g,#tb .f,#tb.son .a{display:none}#tb.son .f{display:table-cell}#tb.son td.p,#tb.son th[title=Puan]{padding-right:10px}#tb .f{padding-right:0}
  #tur{width:100%}#tur button{flex:1 1 auto;padding:0 2px;font-size:15px}
  th.name,td.name{position:static;width:100%}.tk{gap:8px;font:700 18px/1.05 var(--hf)}.no{width:24px;height:22px;font-size:16px}.tk .lg{width:26px;height:26px}
  th,td{padding-inline:5px}td{font-size:15px}td.p,th[title=Puan]{padding-right:0}td.p{font-size:24px}
@@ -280,6 +282,6 @@ dialog::backdrop{background:rgba(0,0,0,.74)}
 </main>
 <footer><div class="w"><a class="marka" href="#ust" aria-label="Skor Ağı, sayfanın başı"><svg class="mi" aria-hidden="true"><use href="#isaret"/></svg><svg class="my" aria-hidden="true"><use href="#yazi"/></svg></a><p>Skorlar, puanlar ve goller tff.org'dan alınır. <span id="zaman"></span> Skor Ağı bağımsız bir futbol sayfasıdır; TFF'nin ya da kulüplerin resmî sitesi değildir. Kulüp logoları kulüplerin tescilli markalarıdır.</p></div></footer>
 <dialog id="pencere" aria-labelledby="tkm-ad"><div id="tkm"></div></dialog>
-<script src="site.js"></script>
+<script src="site.js?v=2685a764"></script>
 </body>
 </html>

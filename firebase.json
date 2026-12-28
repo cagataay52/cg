@@ -2,9 +2,38 @@
   "hosting": {
     "site": "skoragi",
     "public": "site",
-    "ignore": ["README.md", "**/.*"],
+    "ignore": [
+      "README.md",
+      "**/.*"
+    ],
     "headers": [
-      { "source": "/@(logo|ikon)/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+      {
+        "source": "/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(html|js|json)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/@(logo|ikon)/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
+      }
     ]
   }
 }
