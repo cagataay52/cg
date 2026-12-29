@@ -307,7 +307,7 @@ $("#ara-ac").addEventListener("click", () => { ARA.showModal(); araCiz(); $("#ar
 $("#ara-y").addEventListener("input", araCiz);
 ARA.addEventListener("click", (e) => { if (e.target === ARA || e.target.closest("[data-kapat]")) ARA.close(); });
 ARA.querySelector("form").addEventListener("submit", (e) => { e.preventDefault(); if ($("#ara-y").value.trim()) $("#ara-s a")?.click(); });
-ARA.addEventListener("keydown", (e) => { const y = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!y) return; const X = [$("#ara-y"), ...ARA.querySelectorAll("#ara-s a")], i = X.indexOf(document.activeElement) + y; if (X[i]) { e.preventDefault(); X[i].focus(); } });
+ARA.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); ARA.close(); return; } const y = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!y) return; const X = [$("#ara-y"), ...ARA.querySelectorAll("#ara-s a")], i = X.indexOf(document.activeElement) + y; if (X[i]) { e.preventDefault(); X[i].focus(); } });
 
 function ligCiz() {
  L = ligAl(lig) || ligAl("superlig"); hafta = L.bu;
