@@ -4,8 +4,11 @@ Takipçilere açık site: https://skoragi.web.app/ (yedek adres: https://cagataa
 
 - `site/` klasöründe bir şey değişip `main` dalına gelince "Site yayını" işi yeni adrese gönderir. Ayarlar `firebase.json`, ilk kurulum `kurulum/firebase.sh` dosyasında.
 - Google'ın ücretsiz planında aylık veri sınırı var; aşılırsa yedek adres çalışmaya devam eder.
-- `index.html` sayfa ve görünüm, `site.js` veri, çizimler ve etkileşim. Kurulum ya da derleme gerekmez.
-- `site.js` değişince `index.html` sonundaki `site.js?v=...` kısmını da değiştirin; yoksa telefon bir süre eski dosyayı kullanabilir. `firebase.json` ayrıca sayfanın ve betiğin her açılışta yenisinin sorulmasını sağlar.
+- `index.html` ana sayfa, `site.css` görünüm (koyu ve açık renkler en üstte), `site.js` veri, çizimler ve etkileşim. Bütün sayfalar aynı `site.js` ve `site.css` dosyasını kullanır.
+- `takim/`, `mac/`, `haber/`, `404.html`, `sitemap.xml`, `robots.txt` ve haber formu (`.github/ISSUE_TEMPLATE/haber.yml`) elle yazılmaz, `node site/uret.mjs` üretir. Başlık, menü ve alt bilgi `index.html`'den alınır. `index.html`, `site.css` ya da `site.js` değişince ve yeni sezonda takımlar değişince bu komutu çalıştırıp çıkan dosyaları da kaydedin; `?v=...` sürüm numaralarını da o yazar.
+- Maç sayfasının adresi `mac/?id=<TFF maç numarası>`, haberinki `haber/?no=<kayıt numarası>`.
+- Haber yazmak: https://github.com/cagataay52/cg/issues/new?template=haber.yml formunu doldurup gönderin. "Haber verisi" işi haberi `../skor-agi/veri/haber.json` dosyasına yazar, birkaç dakikada sitede çıkar. Düzeltmek için kaydı düzenleyin, kaldırmak için kapatın (Close issue). Yalnız depo sahibinin açtığı kayıtlar yayımlanır. Haber yokken bölüm sitede gizlidir.
+- Arama, oyuncularda yalnız gol krallığı listesinde ve transfer listelerinde olanları bulur; tam kadro verisi yok.
 - Veri `../skor-agi/veri/tff.json` dosyasından gelir. "TFF verisi" işi bu dosyayı yeniledikçe site de yenilenir.
 - Transferler `../skor-agi/veri/transfer.json` dosyasından gelir. "Transfer verisi" işi günde üç kez Vikipedi'den okur (CC BY-SA 4.0, bölümün altında kaynak yazar). Listesi Vikipedi'de boş olan takımlar doldurulunca kendiliğinden görünür. 1. Lig için böyle bir sayfa olmadığından bölüm orada gizlidir. Ara transfer tarihleri `site.js` içindeki `DONEM` satırında; her sezon değiştirin.
 - Hesaplar: Instagram `skoragi`, TikTok `skor.agi`, X `skor_agi`. Adresler `index.html` içindeki "Bizi takip et" bölümünde; hesap adı değişirse orada (X için ayrıca `twitter:site` satırında) değiştirin.

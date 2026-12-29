@@ -1,0 +1,49 @@
+name: Haber verisi
+
+# Depo sahibi "Haber yaz" formunu doldurunca (Issues) haberi skor-agi/veri/haber.json dosyasına yazar.
+# Site haberleri bu dosyadan okur. Kayıt kapatılınca haber siteden kalkar.
+on:
+  issues:
+    types: [opened, edited, closed, reopened, deleted]
+  workflow_dispatch: # Actions sekmesinden elle çalıştırmak için
+  push:
+    branches: [main]
+    paths:
+      - "skor-agi/veri/haber-cek.mjs"
+      - ".github/workflows/haber-veri.yml"
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: haber-veri
+  cancel-in-progress: false
+
+jobs:
+  yaz:
+    # başkasının açtığı kayıt işi çalıştırmaz
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'issues' || github.event.issue.user.login == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Haberleri oku
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node skor-agi/veri/haber-cek.mjs
+      - name: Değiştiyse kaydet
+        run: |
+          git add skor-agi/veri/haber.json
+          if git diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Haberler güncellendi"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

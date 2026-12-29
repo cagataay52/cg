@@ -1,0 +1,76 @@
+name: Haber yaz
+description: Yazdığın haber birkaç dakika içinde sitede çıkar. Kaldırmak için bu kaydı kapat (Close issue).
+body:
+  - type: dropdown
+    id: takim
+    attributes:
+      label: Takım
+      description: Haberin yanında bu takımın logosu çıkar, haber takımın sayfasında da görünür.
+      options:
+        - Genel haber
+        - Alanyaspor
+        - Amedspor
+        - Antalyaspor
+        - Bandırmaspor
+        - Başakşehir
+        - Batman Petrolspor
+        - Beşiktaş
+        - Bodrum FK
+        - Boluspor
+        - Bursaspor
+        - Çorum FK
+        - Erzurumspor
+        - Esenler Erokspor
+        - Eyüpspor
+        - Fatih Karagümrük
+        - Fenerbahçe
+        - Galatasaray
+        - Gaziantep FK
+        - Gençlerbirliği
+        - Göztepe
+        - Iğdır FK
+        - İstanbulspor
+        - Kasımpaşa
+        - Kayserispor
+        - Keçiörengücü
+        - Kocaelispor
+        - Konyaspor
+        - Manisa FK
+        - Mardin 1969
+        - Muğlaspor
+        - Pendikspor
+        - Rizespor
+        - Samsunspor
+        - Sarıyer
+        - Sivasspor
+        - Trabzonspor
+        - Ümraniyespor
+        - Vanspor
+      default: 0
+    validations:
+      required: true
+  - type: dropdown
+    id: tur
+    attributes:
+      label: Haber türü
+      options:
+        - Haber
+        - Transfer
+        - Sakatlık
+        - Kadro
+        - Açıklama
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: metin
+    attributes:
+      label: Haber metni
+      description: Düz yazı yaz. Paragraf ayırmak için araya boş satır koy.
+    validations:
+      required: true
+  - type: input
+    id: kaynak
+    attributes:
+      label: Kaynak
+      description: Haberi kimden aldın? Örneğin kulübün açıklaması ya da gazetecinin adı. Boş bırakabilirsin.
