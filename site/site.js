@@ -181,10 +181,16 @@ function ligCiz() {
  $("#sec").innerHTML = L.tablo.map((t) => `<button type="button" data-t="${esc(t.ad)}" title="${esc(t.ad)}" aria-label="${esc(t.ad)}">${logo(t.ad)}</button>`).join("");
  macCiz(); tabloCiz(); grafikCiz(); golCiz(); transferKur(); hesapKur(); kartCiz();
 }
+const bekle = (ms) => new Promise((r) => setTimeout(r, ms)), ACILDI = performance.now();
+async function acilisKapat() { // logo en az 0,9 saniye görünür; ilk maçın logoları için en çok 1,2 saniye daha beklenir
+ const a = $("#acilis"); if (!a || a.dataset.son) return; a.dataset.son = 1;
+ await Promise.race([Promise.all([...$("#sahne").querySelectorAll("img")].map((i) => i.decode().catch(() => {}))), bekle(1200)]);
+ await bekle(Math.max(0, 900 - (performance.now() - ACILDI))); a.classList.add("git"); setTimeout(() => a.remove(), 500);
+}
 async function basla() {
- $("#hata").hidden = true; V = await dosyaAl("tff.json", (x) => x.ligler?.superlig?.tablo?.length); if (!V) { $("#hata").hidden = false; return; }
+ $("#hata").hidden = true; V = await dosyaAl("tff.json", (x) => x.ligler?.superlig?.tablo?.length); if (!V) { $("#hata").hidden = false; acilisKapat(); return; }
  const d = new Date(V.guncel); if (!isNaN(d)) $("#zaman").textContent = `Son veri: ${d.toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })}.`;
- ligCiz();
+ ligCiz(); acilisKapat();
  TR = await dosyaAl("transfer.json", (x) => x.ligler); transferKur();
 }
 
