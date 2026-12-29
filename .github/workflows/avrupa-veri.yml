@@ -1,0 +1,49 @@
+name: Avrupa verisi
+
+# Premier Lig, La Liga, Serie A ve Bundesliga verisini football-data.org'dan okur,
+# skor-agi/veri/avrupa.json dosyasına yazar. Yalnız web sitesi kullanır.
+# Anahtar: Settings > Secrets and variables > Actions > FOOTBALL_DATA_KEY
+on:
+  schedule:
+    - cron: "4,34 11-23 * * *" # Türkiye saatiyle 14.04 - 02.34 arası, yarım saatte bir
+    - cron: "4 6 * * *" # sabah bir kez: ertelenen maçlar, program değişiklikleri
+  workflow_dispatch: # Actions sekmesinden elle çalıştırmak için
+  push:
+    branches: [main]
+    paths:
+      - "skor-agi/veri/avrupa-cek.mjs"
+      - ".github/workflows/avrupa-veri.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: avrupa-veri
+  cancel-in-progress: false
+
+jobs:
+  cek:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: football-data.org'dan oku
+        env:
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
+        run: node skor-agi/veri/avrupa-cek.mjs
+      - name: Değiştiyse kaydet
+        run: |
+          git add skor-agi/veri/avrupa.json
+          if git diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Avrupa ligleri verisi güncellendi"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
