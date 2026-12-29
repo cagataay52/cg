@@ -46,7 +46,11 @@ header .w{display:flex;align-items:center;gap:0 24px;min-height:64px}
 nav{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:auto}
 nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 11px;font-weight:600;text-decoration:none;color:var(--mut)}@media(hover:hover){nav a:hover{color:var(--ink)}}
 nav svg,.ks,nav .trn:not([hidden])~.yrs{display:none}
-#lig{flex:none;background:var(--p2);border-radius:6px;padding:3px}#lig button{border:0;border-radius:4px;min-height:44px}#lig [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* lig şeridi: telefonda yana kayar */
+.lgs{background:var(--p)}#lig{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+#lig button{flex:none;min-height:50px;padding:0 16px;border:0;border-bottom:4px solid transparent;background:none;font:italic 800 21px/1 var(--hf);color:var(--mut);cursor:pointer}#lig button:first-child{margin-left:-16px}
+#lig [aria-pressed=true]{color:var(--ink);border-color:var(--or)}@media(hover:hover){#lig button:hover{color:var(--ink)}}
 
 main{overflow-x:hidden;overflow-x:clip}[data-sayfa] main{min-height:calc(100vh - 230px)}
 
@@ -76,7 +80,7 @@ main{overflow-x:hidden;overflow-x:clip}[data-sayfa] main{min-height:calc(100vh -
 #kutu .lg{width:36px;height:36px}#kutu b{font:italic 900 25px/1 var(--hf);white-space:nowrap}#kutu small{grid-column:1/-1;font-size:13px;color:var(--mut)}
 
 /* puan durumu ve gol krallığı */
-.iki{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:start}
+.iki:has(>#golcu[hidden]){grid-template-columns:minmax(0,1fr)!important}.iki{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:start}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th{font-size:14px;font-weight:600;color:var(--mut);padding:6px}
 td{text-align:center;padding:0 6px;height:50px;border-top:1px solid var(--ln)}
@@ -84,7 +88,7 @@ th.name,td.name{text-align:left;position:sticky;left:0;background:var(--bg);z-in
 .tk{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;border:0;background:none;padding:0;font-weight:700;font-size:17px;line-height:1.1;text-align:left;cursor:pointer}
 @media(hover:hover){.tk:hover span{color:var(--vg)}}
 .no{flex:none;width:32px;height:26px;display:grid;place-items:center;font:italic 900 19px/1 var(--hf);transform:skewX(-10deg);color:var(--mut)}
-.no.A{background:var(--or);color:#120a03}.no.P{box-shadow:inset 0 0 0 2px var(--or);color:var(--ink)}.no.D{background:var(--kir);color:#fff}
+.no.A{background:var(--or);color:#120a03}.no.P{box-shadow:inset 0 0 0 2px var(--or);color:var(--ink)}.no.D{background:var(--kir);color:#fff}.no.K{box-shadow:inset 0 0 0 2px var(--kir);color:var(--ink)}
 td.g{white-space:nowrap}
 td.p{font:italic 900 27px/1 var(--hf)}
 tr.sen td{background:var(--sen)}
@@ -162,7 +166,7 @@ footer .marka{flex-direction:column;gap:8px}footer .mi{width:90px;height:72px}fo
 #olay .mg{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-weight:700;text-decoration:none}#olay .mg span{color:var(--vg);font-size:22px;line-height:1}
 @media(hover:hover){#olay .mg:hover{color:var(--vg)}}
 .ik{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:6px;background:var(--p2);cursor:pointer}.ik svg{width:22px;height:22px}@media(hover:hover){.ik:hover{background:var(--p3)}}
-header .w>.ik+.ik{margin-left:-16px}#lig+.ik{margin-left:-16px}
+header .w>.ik+.ik{margin-left:-16px}
 .sb{font-size:clamp(40px,5.4vw,76px);line-height:.92;margin-bottom:clamp(20px,3vw,34px);text-wrap:balance}
 .bs{color:var(--mut)}
 footer .dg{margin:0}
@@ -208,7 +212,7 @@ aside h2{margin-bottom:18px}
 .fk a{display:grid;grid-template-columns:28px 34px minmax(0,1fr) auto auto;gap:12px;align-items:center;min-height:60px;border-bottom:1px solid var(--ln);text-decoration:none}@media(hover:hover){.fk a:hover p{color:var(--vg)}}
 .fk a>i{font:italic 900 19px/1 var(--hf);color:var(--mut);text-align:center}.fk .lg{width:34px;height:34px}.fk p{font-weight:700;line-height:1.2}.fk p small{display:block;font-weight:500;font-size:14px;color:var(--mut)}
 .fk a>b{font:italic 900 27px/1 var(--hf);white-space:nowrap}.fk a>b.s{font-size:22px;grid-column:4/-1}.fk .fm b{width:26px;height:26px}.fk li.bs{padding-block:16px}
-.tkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 28px;margin:18px 0 48px}.tkl a{display:flex;align-items:center;gap:14px;min-height:72px;border-bottom:1px solid var(--ln);font:italic 900 25px/1 var(--hf);text-decoration:none}.tkl .lg{width:46px;height:46px}.tkl small{display:block;margin-top:5px;font:500 14px/1.2 Barlow,Arial,sans-serif;color:var(--mut)}@media(hover:hover){.tkl a:hover span{color:var(--vg)}}
+.tka{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}.tkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 28px;margin:18px 0 48px}.tkl a{display:flex;align-items:center;gap:14px;min-height:72px;border-bottom:1px solid var(--ln);font:italic 900 25px/1 var(--hf);text-decoration:none}.tkl .lg{width:46px;height:46px}.tkl small{display:block;margin-top:5px;font:500 14px/1.2 Barlow,Arial,sans-serif;color:var(--mut)}@media(hover:hover){.tkl a:hover span{color:var(--vg)}}
 
 /* maç sayfası */
 .kb{display:flex;justify-content:space-between;gap:16px;margin:16px 0 4px;font-weight:700}.kb a:last-child{flex-direction:row-reverse;text-align:right}
@@ -233,9 +237,9 @@ html:has(dialog[open]){overflow:hidden}
 .ic #acilis{display:none}
 
 @media(max-width:1279px){.uz{display:none}.ks{display:inline}nav a{padding:0 8px}}
-@media(max-width:1080px){nav .gn{display:none}body:not([data-sayfa]) .tm-d{display:none}.iki{grid-template-columns:minmax(0,1fr)}.yn{display:contents}#t-sn{order:-1}}
+@media(max-width:1080px){nav .gn{display:none}.iki{grid-template-columns:minmax(0,1fr)}.yn{display:contents}#t-sn{order:-1}}
 @media(max-width:900px){
- header .w{gap:0 12px}header .w>.ik+.ik,#lig+.ik{margin-left:-6px}nav a{padding:0 7px}#lig{margin-left:auto}
+ header .w{gap:0 12px}header .w>.ik+.ik{margin-left:-6px}nav a{padding:0 7px}
  header .mi{width:40px;height:32px}header .my{width:98px;height:20px}header .marka{gap:9px}
  #kutu{grid-template-columns:repeat(var(--m),minmax(0,1fr))}
  .hs,.sy .w{grid-template-columns:minmax(0,1fr)}
@@ -244,8 +248,8 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:760px){
  html{scroll-padding-top:72px}
  body{padding-bottom:calc(61px + env(safe-area-inset-bottom,0px))}
- header .w{min-height:56px}body[data-sayfa]:not([data-sayfa=ana]) header .marka{margin-right:auto}
- nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:var(--p);border-top:1px solid var(--ln)}
+ header .w{min-height:56px}header .marka{margin-right:auto}
+ nav{position:fixed;inset:auto 0 0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:var(--p);border-top:1px solid var(--ln)}
  nav a{flex-direction:column;justify-content:center;gap:5px;min-height:60px;padding:0;font-size:13px;line-height:1}
  nav svg{display:block;width:24px;height:24px}nav [aria-current]{color:var(--nv)}
 }
@@ -277,19 +281,17 @@ html:has(dialog[open]){overflow:hidden}
  footer .dg{width:100%}footer .dg .b{flex:1 1 150px;padding:0 10px}
  #ara{width:100%;max-height:none;height:100dvh;margin:0;border-radius:0}
 }
-@media(max-width:430px){#lig button{padding:0 9px}}
 @media(max-width:400px){
  #sahne{grid-template-columns:minmax(0,1fr) 108px minmax(0,1fr)}.sr b{font-size:62px}.sr.u b{font-size:36px}
  #kutu button{gap:6px 0;padding-inline:2px}#kutu .lg{width:29px;height:29px}#kutu b{font-size:22px}
  #tb .fm b{width:20px}#tb .fm{gap:2px}
 }
-@media(max-width:385px){header .mi{width:35px;height:28px}header .my{width:86px;height:18px}header .marka{gap:7px}#lig button{padding:0 8px;font-size:15px}}
+@media(max-width:385px){header .mi{width:35px;height:28px}header .my{width:86px;height:18px}header .marka{gap:7px}}
 @media(max-width:370px){
  .tm .lg{width:80px;height:80px}h2{font-size:31px;gap:14px}th,td{padding-inline:4px}.tk{gap:6px;font-size:17px}
  .ty{grid-template-columns:minmax(0,1fr) 46px 46px minmax(0,1fr);font-size:17px;gap:4px}.ty input{width:46px}
  #tb.son :is(td,th):nth-child(6){display:none}
 }
-@media(max-width:350px){header:has(#lig) .my{display:none}}
 @media(max-width:340px){th,td{padding-inline:3px}td{font-size:14px}.tk{font-size:16px;gap:5px}#tb .fm b{width:18px}}
 /* yatay tutulan telefon: yükseklik az */
 @media(max-height:500px){

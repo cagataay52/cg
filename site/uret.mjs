@@ -13,10 +13,13 @@ const js = al("site.js"), css = al("site.css"), iz = (m) => createHash("sha256")
 let ana = al("index.html").replace(/site\.css(\?v=\w+)?"/, `site.css?v=${iz(css)}"`).replace(/site\.js(\?v=\w+)?"/, `site.js?v=${iz(js)}"`);
 koy("index.html", ana);
 
-// ---- takımlar: ad ve adres kuralı site.js'ten, bu sezonun takımları TFF verisinden
+// ---- takımlar: ad ve adres kuralı site.js'ten, bu sezonun takımları TFF ve football-data.org verisinden
 const K = new Function("document", "esc", js.slice(js.indexOf("/* ---------- takımlar"), js.indexOf("/* ---------- veri")) + ";return { takim, slug };")({ addEventListener() {} }, esc);
 const lig = JSON.parse(al("skor-agi/veri/tff.json", D)).ligler, T = [];
-for (const k of ["superlig", "birlig"]) for (const t of lig[k].tablo) { const x = K.takim(t.t); if (!x.dosya) throw new Error(`"${t.t}" site.js içindeki TAKIM listesinde yok`); T.push({ ad: x.ad, slug: K.slug(x.ad), lig: lig[k].ad }); }
+for (const k of ["superlig", "birlig"]) for (const t of lig[k].tablo) { const x = K.takim(t.t); if (!x.dosya) throw new Error(`"${t.t}" site.js içindeki TAKIM listesinde yok`); T.push({ ad: x.ad, slug: K.slug(x.ad), lig: lig[k].ad, tr: true }); }
+for (const l of Object.values(JSON.parse(al("skor-agi/veri/avrupa.json", D)).ligler)) for (const t of l.takim) { const x = K.takim(t); if (!x.dosya) throw new Error(`"${t}" site.js içindeki TAKIM listesinde yok`); T.push({ ad: x.ad, slug: K.slug(x.ad), lig: l.ad }); }
+const ayni = T.find((t, i) => T.findIndex((x) => x.slug === t.slug) !== i); if (ayni) throw new Error("Aynı adrese düşen iki takım: " + ayni.slug);
+const EKI = { "Süper Lig": "'deki", "1. Lig": "'deki", "Premier Lig": "'deki", "La Liga": "'daki", "Serie A": "'daki", Bundesliga: "'daki" };
 
 function sayfa({ yol, tur, kok, baslik, aciklama, govde, ek = "", dizin = true }) {
   let m = ana;
@@ -24,7 +27,6 @@ function sayfa({ yol, tur, kok, baslik, aciklama, govde, ek = "", dizin = true }
   for (const [ad, d] of [["name=\"description\"", aciklama], ["property=\"og:title\"", baslik], ["property=\"og:description\"", aciklama], ["property=\"og:url\"", ADRES + yol]]) m = m.replace(new RegExp(`(<meta ${ad} content=")[^"]*`), (_, a) => a + esc(d));
   m = tek(m, `<link rel="canonical" href="${ADRES}">`, `<link rel="canonical" href="${ADRES}${yol}">${dizin ? "" : `\n<meta name="robots" content="noindex">`}`);
   m = tek(m, '<body id="ust">', `<body id="ust" data-sayfa="${tur}"${ek}>`);
-  m = m.replace(/\n <div class="seg" id="lig".*/, "");
   m = m.replace(/<main>[\s\S]*<\/main>/, () => `<main>\n<p id="hata" role="alert" hidden>Veriler yüklenemedi. İnternet bağlantını kontrol et. <button class="b" id="yeniden" type="button">Yeniden dene</button></p>\n${govde}\n</main>`);
   // adresler: önce sayfa içi bağlantılar ana sayfaya çevrilir, sonra göreli dosyaların önüne kök yazılır
   const [bas, son] = [m.slice(0, m.indexOf("<main>")), m.slice(m.indexOf("</main>"))], cevir = (x) => x.replace(/<a ([^>]*)href="#ust"/g, `<a $1href="${kok}"`).replace(/aria-label="Skor Ağı, sayfanın başı"/g, 'aria-label="Skor Ağı ana sayfa"').replace(/<a ([^>]*)href="(#[^"]+)"/g, `<a $1href="${kok}$2"`).replace(/(href|src)="(?!https?:|#|\/|\.\.\/)([^"]+)"/g, `$1="${kok}$2"`);
@@ -35,7 +37,7 @@ const YON = `<div class="seg" id="tr-yon" role="group" aria-label="Gelenler ya d
 rmSync(new URL("takim/", S), { recursive: true, force: true });
 for (const t of T) sayfa({
   yol: `takim/${t.slug}/`, tur: "takim", kok: "../../", ek: ` data-takim="${esc(t.ad)}"`,
-  baslik: `${t.ad} fikstürü, sonuçları ve transferleri | Skor Ağı`, aciklama: `${t.ad} takımının ${t.lig}'deki sırası, fikstürü, maç sonuçları, golcüleri ve transferleri.`,
+  baslik: `${t.ad} fikstürü, sonuçları ve ${t.tr ? "transferleri" : "puan durumu"} | Skor Ağı`, aciklama: `${t.ad} takımının ${t.lig}${EKI[t.lig]} sırası, fikstürü, maç sonuçları${t.tr ? ", golcüleri ve transferleri" : " ve golcüleri"}.`,
   govde: `<section id="th"><div class="w"><div id="th-logo"></div><div><h1>${esc(t.ad)}</h1><p id="t-alt"></p><div id="t-form"></div><button class="b" id="t-sec" type="button">Takımım olarak seç</button></div></div></section>
 <div id="t-ic">
 <div class="w"><div id="t-ra"></div></div>
@@ -64,9 +66,9 @@ for (const t of T) sayfa({
 </div></section>
 </div>`,
 });
-sayfa({ yol: "takim/", tur: "takimlar", kok: "../", baslik: "Takımlar | Skor Ağı", aciklama: "Süper Lig ve 1. Lig takımlarının fikstürü, sonuçları, golcüleri ve transferleri.", govde: `<div class="w bl"><h1 class="sb">Takımlar</h1><div id="t-hepsi"></div></div>` });
+sayfa({ yol: "takim/", tur: "takimlar", kok: "../", baslik: "Takımlar | Skor Ağı", aciklama: "Süper Lig, 1. Lig, Premier Lig, La Liga, Serie A ve Bundesliga takımlarının fikstürü, sonuçları ve golcüleri.", govde: `<div class="w bl"><h1 class="sb">Takımlar</h1><div class="tka">${[["superlig", "Süper Lig"], ["birlig", "1. Lig"], ["premier", "Premier Lig"], ["laliga", "La Liga"], ["seriea", "Serie A"], ["bundesliga", "Bundesliga"]].map(([k, a]) => `<a class="b" href="#${k}">${a}</a>`).join("")}</div><div id="t-hepsi"></div></div>` });
 sayfa({ yol: "mac/", tur: "mac", kok: "../", dizin: false, baslik: "Maç | Skor Ağı", aciklama: "İki takımın formu, gol ortalaması, iç saha ve deplasman gücü yan yana.", govde: `<h1 class="gz">Maç</h1>\n<div id="sahne"></div><div id="olay"></div>\n<div id="m-ic"></div>` });
-sayfa({ yol: "haber/", tur: "haber", kok: "../", baslik: "Haberler | Skor Ağı", aciklama: "Skor Ağı'nın Süper Lig ve 1. Lig haberleri.", govde: `<div class="w bl"><h1 class="sb">Haberler</h1><div id="hb-ic"></div></div>` });
+sayfa({ yol: "haber/", tur: "haber", kok: "../", baslik: "Haberler | Skor Ağı", aciklama: "Skor Ağı'nın futbol haberleri.", govde: `<div class="w bl"><h1 class="sb">Haberler</h1><div id="hb-ic"></div></div>` });
 sayfa({ yol: "404.html", tur: "yok", kok: "/", dizin: false, baslik: "Sayfa bulunamadı | Skor Ağı", aciklama: "Aradığın sayfa yok.", govde: `<div class="w bl"><h1 class="sb">Sayfa bulunamadı</h1><p class="alt" style="margin-bottom:22px">Adres yanlış yazılmış ya da sayfa kaldırılmış olabilir.</p><div class="dg"><a class="b d" href="/">Ana sayfa</a><a class="b" href="/takim/">Takımlar</a></div></div>` });
 
 koy("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "takim/", ...T.map((t) => `takim/${t.slug}/`), "haber/"].map((y) => `<url><loc>${ADRES}${y}</loc></url>`).join("\n")}\n</urlset>\n`);
@@ -83,7 +85,7 @@ body:
       description: Haberin yanında bu takımın logosu çıkar, haber takımın sayfasında da görünür.
       options:
         - Genel haber
-${T.map((t) => t.ad).sort((a, b) => a.localeCompare(b, "tr")).map((a) => `        - ${a}`).join("\n")}
+${[true, undefined].flatMap((tr) => T.filter((t) => t.tr === tr).map((t) => t.ad).sort((a, b) => a.localeCompare(b, "tr"))).map((a) => `        - ${a}`).join("\n")}
       default: 0
     validations:
       required: true

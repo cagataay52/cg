@@ -12,8 +12,20 @@ const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 const TR = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Istanbul", dateStyle: "short", timeStyle: "short" });
 export const zaman = (u) => { const [g, s] = TR.format(new Date(u)).split(" "); return [g.split("-").reverse().join("."), s]; };
 
+// Gelen tablo süren maçın o anki skorunu da sayar; maçı süren takımların satırı biten maçlardan yeniden hesaplanır
+function tabloYap(T, M, canli) {
+  const S = T.map((t, i) => {
+    if (!canli.has(t.team.id)) return { t: i, o: t.playedGames, g: t.won, b: t.draw, m: t.lost, a: t.goalsFor, y: t.goalsAgainst, av: t.goalDifference, p: t.points };
+    const o = { t: i, o: 0, g: 0, b: 0, m: 0, a: 0, y: 0, av: 0, p: 0 };
+    for (const m of M) if (m.length > 6 && (m[2] === i || m[3] === i)) { const [a, y] = m[2] === i ? [m[6], m[7]] : [m[7], m[6]]; o.o++; o[a > y ? "g" : a === y ? "b" : "m"]++; o.a += a; o.y += y; }
+    o.av = o.a - o.y; o.p = o.g * 3 + o.b; return o;
+  });
+  return canli.size ? S.sort((x, y) => y.p - x.p || y.av - x.av || y.a - x.a || x.t - y.t) : S;
+}
+
 export function cevir(ad, mac, puan, gol) { // üç yanıtı sitenin okuduğu kısa biçime çevirir
   const T = puan.standings.find((s) => s.type === "TOTAL").table, takim = T.map((t) => t.team.name), no = new Map(T.map((t, i) => [t.team.id, i]));
+  const canli = new Set(mac.matches.filter((m) => ["IN_PLAY", "PAUSED"].includes(m.status)).flatMap((m) => [m.homeTeam.id, m.awayTeam.id]));
   const M = mac.matches.filter((m) => m.matchday && no.has(m.homeTeam.id) && no.has(m.awayTeam.id) && m.status !== "CANCELLED").map((m) => {
     const bitti = ["FINISHED", "AWARDED"].includes(m.status) && m.score?.fullTime?.home != null, [g, s] = zaman(m.utcDate);
     // SCHEDULED: gün ve saat henüz kesin değil; POSTPONED: ertelendi. İkisinde de tarih yazılmaz
@@ -25,7 +37,7 @@ export function cevir(ad, mac, puan, gol) { // üç yanıtı sitenin okuduğu k�
   const surer = mac.matches.some((m) => m.matchday === son && ["TIMED", "IN_PLAY", "PAUSED"].includes(m.status) && Math.abs(new Date(m.utcDate) - Date.now()) < 3 * 864e5);
   return {
     ad, sezon: `${puan.season.startDate.slice(0, 4)}-${puan.season.endDate.slice(0, 4)}`, hafta: H, sonOynanan: son || 1, buHafta: surer ? son : Math.min(H, son + 1), takim,
-    tablo: T.map((t, i) => ({ t: i, o: t.playedGames, g: t.won, b: t.draw, m: t.lost, a: t.goalsFor, y: t.goalsAgainst, av: t.goalDifference, p: t.points })),
+    tablo: tabloYap(T, M, canli),
     mac: M, gol: (gol?.scorers || []).filter((g) => no.has(g.team.id)).map((g) => ({ ad: g.player.name, t: no.get(g.team.id), gol: g.goals })),
   };
 }

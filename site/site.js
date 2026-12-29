@@ -6,14 +6,92 @@ const oku = (k, y) => { try { return JSON.parse(localStorage.getItem("skoragi-si
 const yaz = (k, v) => { try { localStorage.setItem("skoragi-site-" + k, JSON.stringify(v)); } catch (e) {} };
 
 /* ---------- takımlar: TFF adında geçen parça, görünen ad, kısaltma, iki renk ---------- */
-const TAKIM = [["galatasaray","Galatasaray","GS","#a90432","#fdb912"],["fenerbahce","Fenerbahçe","FB","#0b2a6f","#ffe100"],["besiktas","Beşiktaş","BJK","#151515","#ffffff"],["trabzonspor","Trabzonspor","TS","#7b1c2e","#5bb8ea"],["basaksehir","Başakşehir","İBFK","#f26522","#1b2a4a"],["samsunspor","Samsunspor","SAM","#e30613","#ffffff"],["goztepe","Göztepe","GÖZ","#f7c600","#d71920"],["eyupspor","Eyüpspor","EYP","#6a2c91","#f6d000"],["kasimpasa","Kasımpaşa","KSP","#0b2f5c","#ffffff"],["konyaspor","Konyaspor","KON","#00843d","#ffffff"],["antalyaspor","Antalyaspor","ANT","#e2001a","#ffffff"],["alanyaspor","Alanyaspor","ALN","#f39200","#00843d"],["gaziantep","Gaziantep FK","GFK","#c8001e","#151515"],["kayserispor","Kayserispor","KAY","#f5c400","#c8102e"],["rizespor","Rizespor","RİZ","#00843d","#0a5bb8"],["kocaelispor","Kocaelispor","KOC","#00843d","#151515"],["genclerbirligi","Gençlerbirliği","GB","#e30613","#151515"],["karagumruk","Fatih Karagümrük","FKG","#d0101b","#151515"],["erzurumspor","Erzurumspor","ERZ","#0a3d91","#ffffff"],["amed","Amedspor","AMD","#0a8f3c","#e30613"],["corum","Çorum FK","ÇOR","#d7141a","#151515"],["bandirma","Bandırmaspor","BAN","#d71920","#0b2a5c"],["batman","Batman Petrolspor","BAT","#d71920","#ffffff"],["bodrum","Bodrum FK","BOD","#00843d","#ffffff"],["boluspor","Boluspor","BOL","#d71920","#ffffff"],["bursaspor","Bursaspor","BUR","#00843d","#ffffff"],["erokspor","Esenler Erokspor","ERO","#f6d000","#00843d"],["igdir","Iğdır FK","IĞD","#00843d","#ffffff"],["istanbulspor","İstanbulspor","İST","#f6d000","#151515"],["keciorengucu","Keçiörengücü","KEÇ","#5b2a86","#ffffff"],["manisa","Manisa FK","MAN","#151515","#ffffff"],["mardin","Mardin 1969","MAR","#c8102e","#f6d000"],["muglaspor","Muğlaspor","MUĞ","#00843d","#ffffff"],["pendikspor","Pendikspor","PEN","#d71920","#ffffff"],["sariyer","Sarıyer","SAR","#0b2a5c","#ffffff"],["sivasspor","Sivasspor","SİV","#d71920","#ffffff"],["umraniyespor","Ümraniyespor","ÜMR","#d71920","#ffffff"],["van spor","Vanspor","VAN","#d71920","#151515"],["vanspor","Vanspor","VAN","#d71920","#151515"],["ankaragucu","Ankaragücü","ANK","#f6d000","#0b2a6f"],["eskisehirspor","Eskişehirspor","ES","#e30613","#151515"],["sakaryaspor","Sakaryaspor","SAK","#00843d","#151515"],["hatayspor","Hatayspor","HAT","#7b1c2e","#ffffff"],["adana demirspor","Adana Demirspor","ADS","#0b2a6f","#5bb8ea"]];
+const TAKIM = [["galatasaray","Galatasaray","GS","#a90432","#fdb912"],["fenerbahce","Fenerbahçe","FB","#0b2a6f","#ffe100"],["besiktas","Beşiktaş","BJK","#151515","#ffffff"],["trabzonspor","Trabzonspor","TS","#7b1c2e","#5bb8ea"],["basaksehir","Başakşehir","İBFK","#f26522","#1b2a4a"],["samsunspor","Samsunspor","SAM","#e30613","#ffffff"],["goztepe","Göztepe","GÖZ","#f7c600","#d71920"],["eyupspor","Eyüpspor","EYP","#6a2c91","#f6d000"],["kasimpasa","Kasımpaşa","KSP","#0b2f5c","#ffffff"],["konyaspor","Konyaspor","KON","#00843d","#ffffff"],["antalyaspor","Antalyaspor","ANT","#e2001a","#ffffff"],["alanyaspor","Alanyaspor","ALN","#f39200","#00843d"],["gaziantep","Gaziantep FK","GFK","#c8001e","#151515"],["kayserispor","Kayserispor","KAY","#f5c400","#c8102e"],["rizespor","Rizespor","RİZ","#00843d","#0a5bb8"],["kocaelispor","Kocaelispor","KOC","#00843d","#151515"],["genclerbirligi","Gençlerbirliği","GB","#e30613","#151515"],["karagumruk","Fatih Karagümrük","FKG","#d0101b","#151515"],["erzurumspor","Erzurumspor","ERZ","#0a3d91","#ffffff"],["amed","Amedspor","AMD","#0a8f3c","#e30613"],["corum","Çorum FK","ÇOR","#d7141a","#151515"],["bandirma","Bandırmaspor","BAN","#d71920","#0b2a5c"],["batman","Batman Petrolspor","BAT","#d71920","#ffffff"],["bodrum","Bodrum FK","BOD","#00843d","#ffffff"],["boluspor","Boluspor","BOL","#d71920","#ffffff"],["bursaspor","Bursaspor","BUR","#00843d","#ffffff"],["erokspor","Esenler Erokspor","ERO","#f6d000","#00843d"],["igdir","Iğdır FK","IĞD","#00843d","#ffffff"],["istanbulspor","İstanbulspor","İST","#f6d000","#151515"],["keciorengucu","Keçiörengücü","KEÇ","#5b2a86","#ffffff"],["manisa","Manisa FK","MAN","#151515","#ffffff"],["mardin","Mardin 1969","MAR","#c8102e","#f6d000"],["muglaspor","Muğlaspor","MUĞ","#00843d","#ffffff"],["pendikspor","Pendikspor","PEN","#d71920","#ffffff"],["sariyer","Sarıyer","SAR","#0b2a5c","#ffffff"],["sivasspor","Sivasspor","SİV","#d71920","#ffffff"],["umraniyespor","Ümraniyespor","ÜMR","#d71920","#ffffff"],["van spor","Vanspor","VAN","#d71920","#151515"],["vanspor","Vanspor","VAN","#d71920","#151515"],["ankaragucu","Ankaragücü","ANK","#f6d000","#0b2a6f"],["eskisehirspor","Eskişehirspor","ES","#e30613","#151515"],["sakaryaspor","Sakaryaspor","SAK","#00843d","#151515"],["hatayspor","Hatayspor","HAT","#7b1c2e","#ffffff"],["adana demirspor","Adana Demirspor","ADS","#0b2a6f","#5bb8ea"],
+ ["arsenal","Arsenal","ARS","#ef0107","#ffffff"],
+ ["manchester city","Manchester City","MCI","#6cabdd","#1c2c5b"],
+ ["manchester united","Manchester United","MUN","#da291c","#fbe122"],
+ ["brighton","Brighton","BHA","#0057b8","#ffffff"],
+ ["leeds","Leeds United","LEE","#1d428a","#ffcd00"],
+ ["liverpool","Liverpool","LIV","#c8102e","#ffffff"],
+ ["aston villa","Aston Villa","AVL","#670e36","#95bfe5"],
+ ["brentford","Brentford","BRE","#d20000","#ffffff"],
+ ["chelsea","Chelsea","CHE","#034694","#ffffff"],
+ ["newcastle","Newcastle","NEW","#2b2829","#ffffff"],
+ ["hull city","Hull City","HUL","#f18a01","#241f20"],
+ ["tottenham","Tottenham","TOT","#132257","#ffffff"],
+ ["bournemouth","Bournemouth","BOU","#b50e12","#111111"],
+ ["everton","Everton","EVE","#003399","#ffffff"],
+ ["nottingham","Nottingham Forest","NFO","#dd0000","#ffffff"],
+ ["sunderland","Sunderland","SUN","#d8101f","#ffffff"],
+ ["coventry","Coventry City","COV","#5bb4e5","#12305e"],
+ ["fulham","Fulham","FUL","#111111","#cc0000"],
+ ["crystal palace","Crystal Palace","CRY","#1b458f","#c4122e"],
+ ["ipswich","Ipswich Town","IPS","#0044a9","#ffffff"],
+ ["espanyol","Espanyol","ESP","#007fc8","#ffffff"],
+ ["barcelona","Barcelona","BAR","#a50044","#004d98"],
+ ["real madrid","Real Madrid","RMA","#ffffff","#1c3f8b"],
+ ["atletico de madrid","Atletico Madrid","ATM","#cb3524","#272e61"],
+ ["real betis","Real Betis","BET","#00854a","#ffffff"],
+ ["sevilla","Sevilla","SEV","#d4021d","#ffffff"],
+ ["athletic club","Athletic Bilbao","ATH","#d50f18","#ffffff"],
+ ["villarreal","Villarreal","VIL","#ffe667","#005187"],
+ ["real sociedad","Real Sociedad","RSO","#0067b1","#ffffff"],
+ ["alaves","Alaves","ALA","#0a4ba0","#ffffff"],
+ ["rayo vallecano","Rayo Vallecano","RAY","#e53027","#ffffff"],
+ ["santander","Racing Santander","RAC","#00764b","#ffffff"],
+ ["la coruna","Deportivo","DEP","#0a6abf","#ffffff"],
+ ["osasuna","Osasuna","OSA","#c8102e","#0a346f"],
+ ["valencia","Valencia","VAL","#ffffff","#d5341b"],
+ ["getafe","Getafe","GET","#004fa3","#ffffff"],
+ ["celta de vigo","Celta Vigo","CEL","#8ac3ee","#2f6da8"],
+ ["levante","Levante","LEV","#b4053f","#005ca5"],
+ ["elche","Elche","ELC","#05642c","#ffffff"],
+ ["malaga","Malaga","MLG","#0a5bab","#ffffff"],
+ ["lazio","Lazio","LAZ","#87d8f7","#15366f"],
+ ["internazionale","Inter","INT","#0b3fa8","#111111"],
+ ["ac milan","Milan","MIL","#c5101c","#111111"],
+ ["as roma","Roma","ROM","#8e1f2f","#f0bc42"],
+ ["como 1907","Como","COM","#1a4fa0","#ffffff"],
+ ["juventus","Juventus","JUV","#1c1c1c","#ffffff"],
+ ["frosinone","Frosinone","FRO","#ffd800","#004292"],
+ ["bologna","Bologna","BOL","#a21c26","#1a2f48"],
+ ["atalanta","Atalanta","ATA","#1e71b8","#111111"],
+ ["napoli","Napoli","NAP","#12a0d7","#003c82"],
+ ["torino","Torino","TOR","#8a1e03","#ffffff"],
+ ["monza","Monza","MON","#d0021b","#ffffff"],
+ ["cagliari","Cagliari","CAG","#a5122a","#002350"],
+ ["genoa","Genoa","GEN","#ad1919","#002037"],
+ ["sassuolo","Sassuolo","SAS","#007a43","#111111"],
+ ["lecce","Lecce","LEC","#d40f1c","#ffed00"],
+ ["fiorentina","Fiorentina","FIO","#50278f","#ffffff"],
+ ["udinese","Udinese","UDI","#2a2a2a","#ffffff"],
+ ["venezia","Venezia","VEN","#f15a22","#12492f"],
+ ["parma","Parma","PAR","#ffd200","#1b4094"],
+ ["leverkusen","Leverkusen","B04","#e32221","#111111"],
+ ["freiburg","Freiburg","SCF","#c4001f","#ffffff"],
+ ["borussia dortmund","Dortmund","BVB","#fde100","#1b1b1b"],
+ ["bayern munchen","Bayern Münih","FCB","#dc052d","#0066b2"],
+ ["rb leipzig","RB Leipzig","RBL","#0c2a5b","#dd0741"],
+ ["augsburg","Augsburg","FCA","#ba3733","#46714d"],
+ ["elversberg","Elversberg","ELV","#1d3c7c","#ffffff"],
+ ["eintracht frankfurt","Frankfurt","SGE","#d3010c","#111111"],
+ ["hoffenheim","Hoffenheim","TSG","#1961b5","#ffffff"],
+ ["werder bremen","Werder Bremen","SVW","#1d7a4f","#ffffff"],
+ ["fc koln","Köln","KOE","#d8101c","#ffffff"],
+ ["mainz","Mainz","M05","#c3141e","#ffffff"],
+ ["vfb stuttgart","Stuttgart","VFB","#d8181f","#ffffff"],
+ ["hamburger sv","Hamburg","HSV","#0a3f86","#ffffff"],
+ ["paderborn","Paderborn","SCP","#005ca8","#111111"],
+ ["schalke","Schalke 04","S04","#004d9d","#ffffff"],
+ ["union berlin","Union Berlin","FCU","#c8080e","#ffed00"],
+ ["monchengladbach","Mönchengladbach","BMG","#1f7a3a","#ffffff"]];
 const kat = (x) => String(x ?? "").toLocaleLowerCase("tr-TR").replace(/[çğıöşüâîû]/g, (m) => ({ ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u" }[m])).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const slug = (ad) => kat(ad).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const takimYol = (ad) => `${KOK}takim/${bilgi(ad).dosya ? slug(ad) + "/" : ""}${EK}`, macYol = (id) => `${KOK}mac/${EK}?id=${+id}`, haberYol = (no) => `${KOK}haber/${EK}?no=${+no}`;
 const onb = new Map();
 function takim(ham) {
  if (onb.has(ham)) return onb.get(ham);
- const k = kat(ham), t = TAKIM.find((x) => k.includes(x[0]));
+ const k = kat(ham), t = TAKIM.find((x) => kat(x[1]) === k) || TAKIM.find((x) => k.includes(x[0]));
  const ad = t ? t[1] : String(ham).replace(/\s+(A\.\s?Ş\.?|FK|SK|JK)$/i, "").toLocaleLowerCase("tr-TR").replace(/(^|\s)(\S)/g, (m, a, c) => a + c.toLocaleUpperCase("tr-TR"));
  const o = t ? { ad, kisa: t[2], a: t[3], b: t[4], dosya: TAKIM.find((x) => x[1] === ad)[0].replace(/ /g, "-") } : { ad, kisa: ad.slice(0, 3).toLocaleUpperCase("tr-TR"), a: "#555b66", b: "#c9cdd6" };
  onb.set(ham, o); return o;
@@ -26,32 +104,44 @@ const renk = (ad) => { const t = bilgi(ad), u = (h) => { const l = isik(h); retu
 const UZAK = {"batman": "https://upload.wikimedia.org/wikipedia/tr/c/c9/Batman_Petrolspor_2023.png", "igdir": "https://upload.wikimedia.org/wikipedia/tr/5/57/I%C4%9Fd%C4%B1r_FK_logo.png", "manisa": "https://upload.wikimedia.org/wikipedia/tr/d/dd/Manisa_FK.png", "mardin": "https://upload.wikimedia.org/wikipedia/tr/4/47/Mardin_1969_SK.png", "muglaspor": "https://upload.wikimedia.org/wikipedia/tr/c/c8/Mu%C4%9Flaspor.png", "umraniyespor": "https://upload.wikimedia.org/wikipedia/tr/7/75/%C3%9Cmraniyespor_Logosu.png", "hatayspor": "https://upload.wikimedia.org/wikipedia/tr/0/08/Hatayspor.png"}; // dosyası sitede olmayan logolar Wikipedia'dan yüklenir
 const kalkan = (t) => `<svg class="lg" viewBox="0 0 24 27" aria-hidden="true"><path d="M2 2h20v13c0 6-5 9-10 11C7 24 2 21 2 15z" fill="${t.a}"/><path d="M12 2h10v13c0 6-5 9-10 11z" fill="${t.b}"/><path d="M2 2h20v13c0 6-5 9-10 11C7 24 2 21 2 15z" fill="none" stroke="#fff" stroke-width="1.3"/></svg>`;
 const adres = (t, buyuk) => UZAK[t.dosya] || `${KOK}logo/${buyuk ? "" : "k/"}${t.dosya}.webp`;
-const logo = (ad, buyuk) => { const t = bilgi(ad); return t.dosya ? `<img class="lg" src="${adres(t, buyuk)}" data-ad="${esc(ad)}" alt="" decoding="async">` : kalkan(t); };
+const logo = (ad, buyuk) => { const t = bilgi(ad); return t.dosya ? `<img class="lg" src="${adres(t, buyuk)}" data-ad="${esc(ad)}" alt="" decoding="async"${buyuk === 0 ? ' loading="lazy"' : ""}>` : kalkan(t); };
 document.addEventListener("error", (e) => { const i = e.target; if (i.tagName === "IMG" && i.dataset.ad) i.outerHTML = kalkan(bilgi(i.dataset.ad)); }, true);
 
 /* ---------- veri ---------- */
-const LIG = { superlig: { ad: "Süper Lig", yer: [[4, "A", "Avrupa kupaları"], [15, ""], [99, "D", "Küme düşme"]] }, birlig: { ad: "1. Lig", yer: [[2, "A", "Süper Lig'e yükselme"], [7, "P", "Play-off"], [16, ""], [99, "D", "Küme düşme"]] } };
-let V = null, L = null, HB = null, lig = oku("lig", "superlig"), tur = "genel", hafta = 1, secili = "", mac = 0, TAH = { ...oku("tahmin", {}), ...(window.claude?.hot?.data?.t || {}) };
+const LIG = { superlig: { ad: "Süper Lig", yer: [[4, "A", "Avrupa kupaları"], [15, ""], [99, "D", "Küme düşme"]] }, birlig: { ad: "1. Lig", yer: [[2, "A", "Süper Lig'e yükselme"], [7, "P", "Play-off"], [16, ""], [99, "D", "Küme düşme"]] },
+ // Avrupa ligleri: skor-agi/veri/avrupa.json. Kupa kazananlar ve ek kontenjan Avrupa sıralarını değiştirebilir
+ premier: { ad: "Premier Lig", av: 1, yer: [[4, "A", "Şampiyonlar Ligi"], [5, "P", "Avrupa Ligi"], [17, ""], [99, "D", "Küme düşme"]] },
+ laliga: { ad: "La Liga", av: 1, yer: [[4, "A", "Şampiyonlar Ligi"], [6, "P", "Avrupa Ligi, Konferans Ligi"], [17, ""], [99, "D", "Küme düşme"]] },
+ seriea: { ad: "Serie A", av: 1, yer: [[4, "A", "Şampiyonlar Ligi"], [6, "P", "Avrupa Ligi, Konferans Ligi"], [17, ""], [99, "D", "Küme düşme"]] },
+ bundesliga: { ad: "Bundesliga", av: 1, yer: [[4, "A", "Şampiyonlar Ligi"], [6, "P", "Avrupa Ligi, Konferans Ligi"], [15, ""], [16, "K", "Küme düşme play-off'u"], [99, "D", "Küme düşme"]] } };
+let V = null, L = null, HB = null, lig = new URLSearchParams(location.search).get("lig") || oku("lig", "superlig"), tur = "genel", hafta = 1, secili = "", mac = 0, TAH = { ...oku("tahmin", {}), ...(window.claude?.hot?.data?.t || {}) };
 if (!LIG[lig]) lig = "superlig";
 window.claude?.hot?.snapshot?.(() => ({ t: TAH }));
 // editörün yarım saatte bir yenilenen dosyaları: Pages kopyası ile depodaki kopyadan hangisi yeniyse o kullanılır
 const VERI = [(/(^|\.)(github\.io|localhost)$/.test(location.hostname) ? KOK + ".." : "https://cagataay52.github.io/cg") + "/skor-agi/veri/", "https://raw.githubusercontent.com/cagataay52/cg/main/skor-agi/veri/"];
 const YENILE = performance.getEntriesByType?.("navigation")[0]?.type === "reload";
-async function dosyaAl(ad, uygun) { // sayfalar arasında gezerken aynı dosya beş dakika içinde yeniden istenmez; sayfa yenilenirse istenir
+const YOLDA = {}; const dosyaAl = (ad, uygun) => (YOLDA[ad] ||= dosyaCek(ad, uygun).finally(() => delete YOLDA[ad]));
+async function dosyaCek(ad, uygun) { // sayfalar arasında gezerken aynı dosya beş dakika içinde yeniden istenmez; sayfa yenilenirse istenir
  const a = "skoragi-veri-" + ad; try { const o = JSON.parse(sessionStorage.getItem(a)); if (!YENILE && o && Date.now() - o.t < 3e5 && uygun(o.j)) return o.j; } catch (e) {}
  const s = await Promise.all(VERI.map((k) => fetch(k + ad, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
  const j = s.filter((x) => x && uygun(x)).sort((x, y) => String(y.guncel).localeCompare(String(x.guncel)))[0] || null;
  if (j) try { sessionStorage.setItem(a, JSON.stringify({ t: Date.now(), j })); } catch (e) {}
  return j;
 }
+const sirayla = (a, b) => (a.gun || 9e15) - (b.gun || 9e15) || a.saat.localeCompare(b.saat) || a.n - b.n;
+function ac(l) { // avrupa.json kısa yazılır: [no, hafta, ev, dep, gün, saat, ev golü, dep golü]; TFF dosyasının biçimine açılır
+ const H = Array.from({ length: l.hafta }, () => []), maclar = {}; for (const [id, n, e, d, tarih, saat, es, ds] of l.mac) { H[n - 1].push({ id, ev: l.takim[e], dep: l.takim[d], es, ds }); maclar[id] = { tarih, saat }; }
+ return { ...l, haftalar: H, maclar, tablo: l.tablo.map((t) => ({ ...t, t: l.takim[t.t] })), gol: l.gol.map((g) => ({ ad: g.ad, takim: l.takim[g.t], gol: g.gol })) };
+}
 function hazirla(j) { // ham lig -> sitenin kullandığı biçim
  const ad = (x) => { const t = takim(x); adla[t.ad] = t; return t.ad; }, prog = new Map((j.program || []).map((m) => [m.id, m]));
  const H = (j.haftalar || []).map((h, i) => h.map((m) => {
   const d = j.maclar?.[m.id] || {}, p = prog.get(m.id) || {}, g = String(d.tarih || p.tarih || "").match(/^(\d+)\.(\d+)\.(\d+)$/), saat = d.saat || p.saat || "";
   return { id: m.id, n: i + 1, ev: ad(m.ev), dep: ad(m.dep), es: m.es ?? d.es ?? p.es ?? null, ds: m.ds ?? d.ds ?? p.ds ?? null, gun: g ? Date.UTC(+g[3], g[2] - 1, +g[1]) : 0, saat, stad: d.stad || "", hakem: d.hakem || "", gol: d.gol || [[], []], kk: d.kirmizi || [[], []] };
- }).sort((a, b) => a.gun - b.gun || a.saat.localeCompare(b.saat)));
- const M = {}; for (const m of H.flat()) if (m.es != null && m.ds != null) { (M[m.ev] ||= []).push({ id: m.id, a: m.es, y: m.ds, ic: 1, r: m.dep, n: m.n }); (M[m.dep] ||= []).push({ id: m.id, a: m.ds, y: m.es, ic: 0, r: m.ev, n: m.n }); }
- return { ad: j.ad, H, M, son: j.sonOynanan || j.buHafta || 1, bu: j.buHafta || 1, gol: (j.gol || []).map((g) => ({ ad: g.ad, takim: ad(g.takim), gol: +g.gol || 0 })), tablo: j.tablo.map((t) => ({ ad: ad(t.t), o: t.o, g: t.g, b: t.b, m: t.m, a: t.a, y: t.y, av: t.av, p: t.p })) };
+ }).sort(sirayla));
+ const O = H.flat().filter((m) => m.es != null && m.ds != null); if (O.every((m) => m.gun)) O.sort(sirayla); // öne alınan maçlar yerine otursun
+ const M = {}; for (const m of O) { (M[m.ev] ||= []).push({ id: m.id, a: m.es, y: m.ds, ic: 1, r: m.dep, n: m.n }); (M[m.dep] ||= []).push({ id: m.id, a: m.ds, y: m.es, ic: 0, r: m.ev, n: m.n }); }
+ return { ad: j.ad, H, O, M, son: j.sonOynanan || j.buHafta || 1, bu: j.buHafta || 1, gol: (j.gol || []).map((g) => ({ ad: g.ad, takim: ad(g.takim), gol: +g.gol || 0 })), tablo: j.tablo.map((t) => ({ ad: ad(t.t), o: t.o, g: t.g, b: t.b, m: t.m, a: t.a, y: t.y, av: t.av, p: t.p })) };
 }
 const harf = (m) => (m.a > m.y ? "G" : m.a < m.y ? "M" : "B"), arti = (n) => (n > 0 ? "+" + n : n < 0 ? "−" + -n : "0");
 const topla = (ad, M) => { const o = { ad, o: M.length, g: 0, b: 0, m: 0, a: 0, y: 0 }; for (const x of M) { o[{ G: "g", B: "b", M: "m" }[harf(x)]]++; o.a += x.a; o.y += x.y; } o.av = o.a - o.y; o.p = o.g * 3 + o.b; return o; };
@@ -129,7 +219,7 @@ function transferCiz() {
 }
 function grafikCiz() {
  const svg = $("#cizim"), W = svg.clientWidth, H = svg.clientHeight; if (!L || !W) return;
- const N = L.son, P = L.tablo.map((t) => { const y = Array(N + 1).fill(0); for (const m of L.M[t.ad] || []) if (m.n <= N) y[m.n] += m.a > m.y ? 3 : m.a === m.y ? 1 : 0; for (let i = 1; i <= N; i++) y[i] += y[i - 1]; return { ad: t.ad, y }; });
+ const N = L.son, P = L.tablo.map((t) => { const y = Array(N + 1).fill(0); for (const m of L.M[t.ad] || []) y[Math.min(m.n, N)] += m.a > m.y ? 3 : m.a === m.y ? 1 : 0; for (let i = 1; i <= N; i++) y[i] += y[i - 1]; return { ad: t.ad, y }; });
  const dar = W < 620, sol = 30, sag = dar ? 86 : 230, mx = Math.max(10, ...P.map((p) => p.y[N])), x = (i) => sol + (i / N) * (W - sol - sag), y = (v) => H - 34 - (v / mx) * (H - 52);
  const yol = (p) => p.y.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
  const one = P.find((p) => p.ad === secili) || P[0], et = P.filter((p, i) => i < 4 || p === one).map((p) => ({ p, y: y(p.y[N]) })).sort((a, b) => a.y - b.y);
@@ -153,7 +243,7 @@ function ipucu(e) {
  q.style.left = Math.max(0, Math.min(G.W - q.offsetWidth, G.x(i) + (i > G.N / 2 ? -q.offsetWidth - 14 : 14))) + "px";
 }
 function golCiz() {
- const [k, ...D] = L.gol.slice(0, 12); $("#golcu").hidden = !k; if (!k) return;
+ const [k, ...D] = L.gol.slice(0, 12); $("#golcu").hidden = $('nav a[href="#golcu"]').hidden = !k; if (!k) return;
  $("#kral").style.setProperty("--a", renk(k.takim)); $("#kral").innerHTML = `${logo(k.takim, 1)}<b>${k.gol}</b><h3>${esc(k.ad)}</h3><p><a href="${esc(takimYol(k.takim))}">${esc(k.takim)}</a></p>`;
  $("#gol").innerHTML = D.map((g) => `<li><a href="${esc(takimYol(g.takim))}" title="${esc(g.takim)}">${logo(g.takim)}</a><p>${esc(g.ad)}<i style="width:${(g.gol / k.gol) * 100}%"></i></p><b>${g.gol}</b></li>`).join("");
 }
@@ -185,7 +275,7 @@ function kartCiz() {
 /* ---------- sezonun enleri ---------- */
 const adBag = (ad) => `<a href="${esc(takimYol(ad))}">${logo(ad)}<span>${esc(ad)}</span></a>`;
 function enlerCiz() {
- const O = L.H.flat().filter((m) => m.es != null && m.ds != null), T = L.tablo; $("#enler").hidden = !O.length; if (!O.length) return;
+ const O = L.O, T = L.tablo; $("#enler").hidden = !O.length; if (!O.length) return;
  const seri = (ad, uy, son) => { let e = 0, s = 0; for (const m of L.M[ad] || []) { s = uy(m) ? s + 1 : 0; e = Math.max(e, s); } return son ? s : e; };
  const en = (ad, ek, f, az) => { const D = T.map((t) => [t.ad, f(t)]), u = Math[az ? "min" : "max"](...D.map((d) => d[1])); return { ad, ek, u, K: D.filter((d) => d[1] === u).map((d) => d[0]) }; };
  const S = [
@@ -228,20 +318,20 @@ let tkAd = "", tkYon = "son", SR = null;
 function takimSayfa() {
  tkAd = document.body.dataset.takim; adla[tkAd] = takim(tkAd); lig = Object.keys(LIG).find((k) => ligAl(k)?.tablo.some((t) => t.ad === tkAd)); L = lig && ligAl(lig);
  $("#th").style.setProperty("--a", renk(tkAd)); $("#th-logo").innerHTML = logo(tkAd, 1);
- if (!L) { $("#t-alt").textContent = "Bu sezon Süper Lig'de ya da 1. Lig'de yok."; $("#t-ic").hidden = true; return; }
- const i = L.tablo.findIndex((t) => t.ad === tkAd), t = L.tablo[i], M = L.M[tkAd] || [], F = L.H.flat().filter((m) => m.ev === tkAd || m.dep === tkAd), sn = F.find((m) => m.es == null && m.n >= L.bu) || F.find((m) => m.es == null);
+ if (!L) { $("#t-alt").textContent = V.avrupa ? "Bu sezon sitedeki liglerde yok." : "Veriler şu an alınamıyor, biraz sonra yeniden dene."; $("#t-ic").hidden = true; return; }
+ const i = L.tablo.findIndex((t) => t.ad === tkAd), t = L.tablo[i], M = L.M[tkAd] || [], bu = (m) => m.ev === tkAd || m.dep === tkAd, OY = L.O.filter(bu), KL = L.H.flat().filter((m) => m.es == null && bu(m)).sort(sirayla), sn = KL.find((m) => m.gun || m.n >= L.bu) || KL[0];
  const ic = topla(tkAd, M.filter((m) => m.ic)), dis = topla(tkAd, M.filter((m) => !m.ic)), G = L.gol.filter((g) => g.takim === tkAd);
  $("#t-alt").textContent = `${L.ad}, ${i + 1}. sırada, ${t.p} puan`; $("#t-form").innerHTML = form(M.slice(-5));
  $("#t-ra").innerHTML = [[t.g, "galibiyet"], [t.b, "beraberlik"], [t.m, "mağlubiyet"], [t.a, "attığı gol"], [t.y, "yediği gol"], [arti(t.av), "averaj"]].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("");
  $("#t-sn").innerHTML = sn ? `<h2>Sıradaki maç</h2><a class="sn" href="${esc(macYol(sn.id))}" style="--a:${renk(sn.ev)};--b:${renk(sn.dep)}">${logo(sn.ev, 1)}<div><b>${sn.gun ? esc(kalan(sn.gun) || gunKisa(sn.gun)) : `${sn.n}. hafta`}</b><p>${esc(sn.ev)} - ${esc(sn.dep)}</p><p>${sn.gun ? esc([gunAd(sn.gun), sn.saat].filter(Boolean).join(", ")) : "Tarih henüz açıklanmadı"}</p></div>${logo(sn.dep, 1)}</a>` : "";
  $("#t-id").innerHTML = [["İç saha", ic], ["Deplasman", dis]].map(([a, o]) => `<li><b>${o.p}<small>puan</small></b><div><h3>${a}</h3><p>${o.g} galibiyet, ${o.b} beraberlik, ${o.m} mağlubiyet</p></div></li>`).join("");
  $("#t-gol").hidden = !G.length; $("#gol").innerHTML = G.map((g) => `<li><p>${esc(g.ad)}<i style="width:${(g.gol / G[0].gol) * 100}%"></i></p><b>${g.gol}</b></li>`).join("");
- const fikstur = () => { const X = F.filter((m) => (tkYon === "son") === (m.es != null)); if (tkYon === "son") X.reverse(); $("#t-fik").innerHTML = X.map((m) => macSatir(m, tkAd)).join("") || `<li class="bs">Maç yok.</li>`; for (const b of $("#t-yon").children) b.setAttribute("aria-pressed", b.dataset.v === tkYon); };
+ const fikstur = () => { const X = tkYon === "son" ? [...OY].reverse() : KL; $("#t-fik").innerHTML = X.map((m) => macSatir(m, tkAd)).join("") || `<li class="bs">Maç yok.</li>`; for (const b of $("#t-yon").children) b.setAttribute("aria-pressed", b.dataset.v === tkYon); };
  if (!M.length) tkYon = "kal"; fikstur(); $("#t-yon").onclick = (e) => { const b = e.target.closest("button"); if (b) { tkYon = b.dataset.v; fikstur(); } };
  const sec = () => { const s = oku("takim", "") === tkAd, b = $("#t-sec"); b.textContent = s ? "Takımım olmaktan çıkar" : "Takımım olarak seç"; b.setAttribute("aria-pressed", s); }; sec();
  $("#t-sec").onclick = () => { yaz("takim", oku("takim", "") === tkAd ? "" : tkAd); sec(); };
  // hafta hafta sıra: her haftanın sonunda tablo yeniden kurulur, son nokta TFF'nin sırasıdır
- const P = L.tablo.map((x) => ({ ad: x.ad, p: 0, av: 0, a: 0 })), y = []; for (let n = 1; n <= L.son; n++) { for (const x of P) for (const m of L.M[x.ad] || []) if (m.n === n) { x.p += m.a > m.y ? 3 : m.a === m.y ? 1 : 0; x.av += m.a - m.y; x.a += m.a; } y.push(sirala([...P]).findIndex((x) => x.ad === tkAd) + 1); }
+ const P = L.tablo.map((x) => ({ ad: x.ad, p: 0, av: 0, a: 0 })), y = []; for (let n = 1; n <= L.son; n++) { for (const x of P) for (const m of L.M[x.ad] || []) if (Math.min(m.n, L.son) === n) { x.p += m.a > m.y ? 3 : m.a === m.y ? 1 : 0; x.av += m.a - m.y; x.a += m.a; } y.push(sirala([...P]).findIndex((x) => x.ad === tkAd) + 1); }
  if (y.length) y[y.length - 1] = i + 1; SR = { y, n: L.tablo.length }; $("#t-sira").hidden = y.length < 2; siraCiz(); new ResizeObserver(siraCiz).observe($("#cizim"));
 }
 function siraCiz() {
@@ -259,7 +349,7 @@ function takimEk() { // transferler ve takımın haberleri sonradan gelir
  $("#transfer").hidden = !T; if (T) { trYaz(T); $("#tr-k").innerHTML = trKaynak(TR.ligler[lig]); if (!takimEk.o) { takimEk.o = 1; trOlay(() => trYaz(T)); } }
  $("#haberler").hidden = !X.length; if (X.length) $("#hb-liste").innerHTML = haberListe(X.slice(0, 4));
 }
-function takimlarSayfa() { $("#t-hepsi").innerHTML = Object.keys(LIG).map((k) => { const l = ligAl(k); return l ? `<h2>${esc(l.ad)}</h2><ul class="tkl">${l.tablo.map((t, i) => `<li><a href="${esc(takimYol(t.ad))}">${logo(t.ad)}<span>${esc(t.ad)}<small>${i + 1}. sırada, ${t.p} puan</small></span></a></li>`).join("")}</ul>` : ""; }).join(""); }
+function takimlarSayfa() { $("#t-hepsi").innerHTML = Object.keys(LIG).map((k) => { const l = ligAl(k); return l ? `<h2 id="${k}">${esc(l.ad)}</h2><ul class="tkl">${l.tablo.map((t, i) => `<li><a href="${esc(takimYol(t.ad))}">${logo(t.ad, 0)}<span>${esc(t.ad)}<small>${i + 1}. sırada, ${t.p} puan</small></span></a></li>`).join("")}</ul>` : ""; }).join(""); }
 
 /* ---------- maç sayfası ---------- */
 function macSayfa() {
@@ -270,7 +360,7 @@ function macSayfa() {
  const v = (a) => { const t = L.tablo.find((x) => x.ad === a), M = L.M[a] || []; return { t, M, ic: topla(a, M.filter((x) => x.ic)), dis: topla(a, M.filter((x) => !x.ic)), o: t.o || 1 }; }, E = v(m.ev), D = v(m.dep), k1 = (n) => n.toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
  const K = [["Puan", E.t.p, D.t.p], ["Galibiyet", E.t.g, D.t.g], ["Maç başına attığı gol", E.t.a / E.o, D.t.a / D.o, 0, k1], ["Maç başına yediği gol", E.t.y / E.o, D.t.y / D.o, 1, k1], ["Gol yemediği maç", E.M.filter((x) => !x.y).length, D.M.filter((x) => !x.y).length], ["Son 5 maçta puan", topla("", E.M.slice(-5)).p, topla("", D.M.slice(-5)).p], ["İç sahada aldığı puan / deplasmanda aldığı puan", E.ic.p, D.dis.p]];
  const cubuk = ([a, x, y, az, f = String]) => { const u = Math.max(x, y) || 1, i = x === y ? 0 : (x > y) !== !!az ? 1 : 2; return `<li><h3>${esc(a)}</h3><div><b class="${i === 1 ? "i" : ""}">${f(x)}</b><span class="c1"><i class="${i === 1 ? "i" : ""}" style="width:${(x / u) * 100}%"></i></span><span class="c2"><i class="${i === 2 ? "i" : ""}" style="width:${(y / u) * 100}%"></i></span><b class="${i === 2 ? "i" : ""}">${f(y)}</b></div></li>`; };
- const diger = L.H.flat().find((x) => x.id !== m.id && [x.ev, x.dep].includes(m.ev) && [x.ev, x.dep].includes(m.dep)), son5 = (a) => { const X = L.H.flat().filter((x) => x.es != null && x.id !== m.id && (x.ev === a || x.dep === a)).slice(-5).reverse(); return `<div><h3>${adBag(a)}</h3><ul class="fk">${X.map((x) => macSatir(x, a)).join("") || `<li class="bs">Henüz maç yok.</li>`}</ul></div>`; };
+ const diger = L.H.flat().find((x) => x.id !== m.id && [x.ev, x.dep].includes(m.ev) && [x.ev, x.dep].includes(m.dep)), son5 = (a) => { const X = L.O.filter((x) => x.id !== m.id && (x.ev === a || x.dep === a)).slice(-5).reverse(); return `<div><h3>${adBag(a)}</h3><ul class="fk">${X.map((x) => macSatir(x, a)).join("") || `<li class="bs">Henüz maç yok.</li>`}</ul></div>`; };
  $("#m-ic").innerHTML = `<div class="w bl iki"><section><h2>${o ? "Sezonu karşılaştır" : "Maç önü"}</h2><div class="kb">${adBag(m.ev)}${adBag(m.dep)}</div><ul class="kr">${K.map(cubuk).join("")}</ul></section>
  <section><h2>Maç bilgisi</h2><dl class="bg">${B.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>${diger ? `<h3 class="ar">${diger.n < m.n ? "Sezonun ilk maçı" : "Sezonun ikinci maçı"}</h3><ul class="fk"><li><a href="${esc(macYol(diger.id))}"><i>${diger.n}</i>${logo(diger.ev)}<p>${esc(diger.ev)} - ${esc(diger.dep)}<small>${diger.n}. hafta${diger.gun ? ", " + gunKisa(diger.gun) : ""}</small></p>${diger.es != null ? `<b>${diger.es}-${diger.ds}</b>` : ""}</a></li></ul>` : ""}<div class="dg"><button class="b d" type="button" data-paylas>Maçı paylaş</button></div></section></div>
  <section class="yr bl"><div class="w"><h2>Son 5 maçları</h2><div class="s5">${son5(m.ev)}${son5(m.dep)}</div></div></section>`;
@@ -287,18 +377,18 @@ const ARA = document.createElement("dialog"); ARA.id = "ara"; ARA.setAttribute("
 ARA.innerHTML = `<form method="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="ara-y" type="search" placeholder="Takım, oyuncu ya da maç" aria-label="Takım, oyuncu ya da maç ara" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="b kp" type="button" data-kapat aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><div id="ara-s" aria-live="polite"></div>`;
 document.body.append(ARA);
 let OYN = null; const oyuncular = () => { // gol krallığı ve transfer listelerindeki oyuncular
- if (OYN && OYN.tr === !!TR) return OYN; const M = new Map(), ekle = (ad, takimi, not) => { const k = kat(ad), o = M.get(k); if (o) { if (!o.not.includes(not)) o.not += ", " + not; } else M.set(k, { ad, k, takim: takimi, not }); };
+ const im = !!TR + Object.keys(V.ligler).join(); if (OYN?.im === im) return OYN; const M = new Map(), ekle = (ad, takimi, not) => { const k = kat(ad), o = M.get(k); if (o) { if (!o.not.includes(not)) o.not += ", " + not; } else M.set(k, { ad, k, takim: takimi, not }); };
  for (const l of Object.keys(LIG)) for (const g of ligAl(l)?.gol || []) ekle(g.ad, g.takim, `${g.gol} gol`);
  for (const l of Object.values(TR?.ligler || {})) for (const [t, o] of Object.entries(l.takimlar || {})) { const a = takim(t).ad; for (const x of o.gelen) if (x.bedel !== "Kiradan döndü") ekle(x.ad, a, x.kulup ? `${x.kulup} takımından geldi` : "geldi"); for (const x of o.giden) if (x.bedel !== "Kiradan döndü") ekle(x.ad, a, x.kulup ? `${x.kulup} takımına gitti` : "ayrıldı"); }
- OYN = [...M.values()]; OYN.tr = !!TR; return OYN; };
+ OYN = [...M.values()]; OYN.im = im; return OYN; };
 function araCiz() {
  const S = $("#ara-s"); if (!V) { S.innerHTML = `<p class="alt">Veriler yükleniyor…</p>`; return; }
  const s = kat($("#ara-y").value).trim(), T = Object.keys(LIG).flatMap((k) => (ligAl(k)?.tablo || []).map((t, i) => ({ ad: t.ad, k: kat(t.ad), kisa: kat(bilgi(t.ad).kisa), not: `${LIG[k].ad}, ${i + 1}. sırada`, lig: k })));
- if (!s) { S.innerHTML = Object.keys(LIG).map((k) => `<h3>${LIG[k].ad}</h3><div class="arl">${T.filter((t) => t.lig === k).map((t) => `<a href="${esc(takimYol(t.ad))}" title="${esc(t.ad)}" aria-label="${esc(t.ad)}">${logo(t.ad)}</a>`).join("")}</div>`).join("") + `<button class="b" data-tema-d type="button">${$("header [data-tema-d] svg").outerHTML}<span></span></button>`; temaYaz(); return; }
+ if (!s) { S.innerHTML = Object.keys(LIG).filter(ligAl).map((k) => `<h3>${LIG[k].ad}</h3><div class="arl">${T.filter((t) => t.lig === k).map((t) => `<a href="${esc(takimYol(t.ad))}" title="${esc(t.ad)}" aria-label="${esc(t.ad)}">${logo(t.ad, 0)}</a>`).join("")}</div>`).join("") + `<button class="b" data-tema-d type="button">${$("header [data-tema-d] svg").outerHTML}<span></span></button>`; temaYaz(); return; }
  const P = s.split(/[\s-]+/).filter(Boolean), uyar = (k) => P.every((p) => k.split(/\s+/).some((w) => w.startsWith(p))) ? 0 : k.includes(s) ? 1 : 9, sec = (X, n) => X.map((x) => [uyar(x.k), x]).filter((x) => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
  const A = T.filter((t) => t.kisa === s), tk = [...A, ...sec(T, 6).filter((t) => !A.includes(t))], tek = (p) => T.filter((t) => t.kisa === p || (p.length > 1 && t.k.split(" ").some((w) => w.startsWith(p)))).map((t) => t.ad);
  let mc = []; if (P.length > 1) { const X = P.map(tek).filter((x) => x.length); for (const k of Object.keys(LIG)) for (const m of ligAl(k)?.H.flat() || []) if (X.length > 1 && X.some((a, i) => a.includes(m.ev) && X.some((b, j) => i !== j && b.includes(m.dep)))) mc.push(m); }
- if (!mc.length && tk.length === 1) { const l = ligAl(tk[0].lig), F = l.H.flat().filter((m) => m.ev === tk[0].ad || m.dep === tk[0].ad); mc = [F.filter((m) => m.es != null).pop(), F.find((m) => m.es == null && m.n >= l.bu)].filter(Boolean); }
+ if (!mc.length && tk.length === 1) { const l = ligAl(tk[0].lig), bu = (m) => m.ev === tk[0].ad || m.dep === tk[0].ad; mc = [l.O.filter(bu).pop(), l.H.flat().filter((m) => m.es == null && bu(m)).sort(sirayla).find((m) => m.gun || m.n >= l.bu)].filter(Boolean); }
  const oy = sec(oyuncular(), 8), hb = (HB?.haberler || []).filter((h) => uyar(kat(h.baslik)) < 9).slice(0, 4), sat = (y, g, a, n, b = "") => `<li><a href="${esc(y)}">${g}<p>${esc(a)}<small>${esc(n)}</small></p>${b}</a></li>`, grup = (a, X) => (X.length ? `<h3>${a}</h3><ul>${X.join("")}</ul>` : "");
  S.innerHTML = grup("Takımlar", tk.map((t) => sat(takimYol(t.ad), logo(t.ad), t.ad, t.not))) + grup("Maçlar", mc.slice(0, 6).map((m) => sat(macYol(m.id), logo(m.ev) + logo(m.dep), `${m.ev} - ${m.dep}`, [`${m.n}. hafta`, m.gun ? gunKisa(m.gun) : ""].filter(Boolean).join(", "), m.es != null ? `<b>${m.es}-${m.ds}</b>` : ""))) +
   grup("Oyuncular", oy.map((x) => sat(takimYol(x.takim), logo(x.takim), x.ad, `${x.takim}, ${x.not}`))) + grup("Haberler", hb.map((h) => sat(haberYol(h.no), haberKapak(h), h.baslik, haberGun(h)))) || `<p class="alt">"${esc($("#ara-y").value.trim())}" için sonuç yok. Oyunculardan yalnız gol krallığında ve transfer listesinde olanlar aranır.</p>`;
@@ -310,9 +400,9 @@ ARA.querySelector("form").addEventListener("submit", (e) => { e.preventDefault()
 ARA.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); ARA.close(); return; } const y = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!y) return; const X = [$("#ara-y"), ...ARA.querySelectorAll("#ara-s a")], i = X.indexOf(document.activeElement) + y; if (X[i]) { e.preventDefault(); X[i].focus(); } });
 
 function ligCiz() {
- L = ligAl(lig) || ligAl("superlig"); hafta = L.bu;
+ if (!ligAl(lig)) lig = "superlig"; L = ligAl(lig); hafta = L.bu; zamanYaz();
  const sen = oku("takim", ""); secili = L.tablo.some((t) => t.ad === sen) ? sen : L.tablo[0].ad;
- for (const b of $("#lig").children) b.setAttribute("aria-pressed", b.dataset.v === lig);
+ for (const b of $("#lig").children) { const s = b.dataset.v === lig; b.setAttribute("aria-pressed", s); if (s) $("#lig").scrollTo({ left: b.offsetLeft - ($("#lig").clientWidth - b.offsetWidth) / 2 }); }
  $("#h-sec").innerHTML = L.H.map((h, i) => `<option value="${i + 1}">${i + 1}. hafta</option>`).join("");
  $("#sec").innerHTML = L.tablo.map((t) => `<button type="button" data-t="${esc(t.ad)}" title="${esc(t.ad)}" aria-label="${esc(t.ad)}">${logo(t.ad)}</button>`).join("");
  macCiz(); tabloCiz(); grafikCiz(); golCiz(); enlerCiz(); transferKur(); hesapKur(); kartCiz();
@@ -324,19 +414,28 @@ async function acilisKapat() { // logo en az 0,9 saniye görünür; ilk maçın 
  await bekle(Math.max(0, 900 - (performance.now() - ACILDI))); a.classList.add("git"); setTimeout(() => a.remove(), 500);
 }
 const CIZ = { ana: ligCiz, takim: takimSayfa, takimlar: takimlarSayfa, mac: macSayfa, haber: () => {}, yok: () => {} }, EKCIZ = { ana: () => { transferKur(); haberAna(); }, takim: takimEk, haber: haberSayfa };
+function zamanYaz() { const d = new Date(LIG[lig].av ? V.avrupa : V.guncel); $("#zaman").textContent = isNaN(d) ? "" : `Son veri: ${d.toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })}.`; }
+let AV = null; // Avrupa ligleri: gelince V'ye eklenir. Ekrandaki sayfa Türkiye ligindense beklenmez
+async function avrupaAl() {
+ const a = await dosyaAl("avrupa.json", (x) => x.ligler && Object.keys(x.ligler).length); if (SAYFA === "ana") for (const b of $("#lig").children) if (LIG[b.dataset.v].av) b.hidden = !a?.ligler[b.dataset.v];
+ if (a) { for (const [k, l] of Object.entries(a.ligler)) if (LIG[k] && l.takim?.length) V.ligler[k] = ac(l); V.avrupa = a.guncel; if (ARA.open) araCiz(); }
+}
+const avrupaGerek = () => (SAYFA === "ana" ? LIG[lig].av : SAYFA === "takim" ? !Object.keys(LIG).some((k) => ligAl(k)?.tablo.some((t) => t.ad === document.body.dataset.takim)) : SAYFA === "mac" ? !Object.keys(LIG).some((k) => ligAl(k)?.H.flat().some((m) => m.id === +new URLSearchParams(location.search).get("id"))) : SAYFA === "takimlar");
 async function basla() {
  $("#hata").hidden = true; const ek = Promise.all([dosyaAl("transfer.json", (x) => x.ligler), dosyaAl("haber.json", (x) => Array.isArray(x.haberler))]);
- V = await dosyaAl("tff.json", (x) => x.ligler?.superlig?.tablo?.length); if (!V) { $("#hata").hidden = false; acilisKapat(); return; }
- const d = new Date(V.guncel); if (!isNaN(d)) $("#zaman").textContent = `Son veri: ${d.toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })}.`;
- CIZ[SAYFA](); if (ARA.open) araCiz(); const b = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), git = () => b && !b.hidden && b.scrollIntoView({ behavior: "instant" });
- const son = ek.then(([t, h]) => { TR = t; HB = h; EKCIZ[SAYFA]?.(); if (SAYFA !== "ana") { $("nav .trn").hidden = !TR?.ligler?.[oku("lig", "superlig")]; $("nav .hbr").hidden = !HB?.haberler?.length; } if (Math.abs(scrollY - yer) < 40) git(); });
+ const tff = dosyaAl("tff.json", (x) => x.ligler?.superlig?.tablo?.length); AV = tff.then((t) => { if (t) { V = { ...t, ligler: { ...t.ligler } }; return avrupaAl(); } });
+ dosyaAl("avrupa.json", (x) => x.ligler); // ikisi aynı anda istensin
+ if (!(await tff)) { $("#hata").hidden = false; acilisKapat(); return; }
+ if (avrupaGerek()) await AV;
+ CIZ[SAYFA](); if (ARA.open) araCiz(); if (["takim", "mac"].includes(SAYFA) && L) { yaz("lig", lig); zamanYaz(); } const b = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), git = () => b && !b.hidden && b.scrollIntoView({ behavior: "instant" });
+ const son = ek.then(([t, h]) => { TR = t; HB = h; EKCIZ[SAYFA]?.(); if (SAYFA !== "ana") { $("nav .trn").hidden = !TR?.ligler?.[lig]; $("nav .hbr").hidden = !HB?.haberler?.length; } if (Math.abs(scrollY - yer) < 40) git(); });
  git(); let yer = scrollY; await Promise.race([son, bekle(800)]); acilisKapat();
 }
 
 /* ---------- olaylar ---------- */
 $("#yeniden").addEventListener("click", basla);
 if (SAYFA === "ana") {
-$("#lig").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || !V || b.dataset.v === lig) return; lig = b.dataset.v; yaz("lig", lig); ligCiz(); });
+$("#lig").addEventListener("click", async (e) => { const b = e.target.closest("button"); if (!b || !V || b.dataset.v === lig) return; const v = b.dataset.v; if (!ligAl(v)) await AV; if (!ligAl(v)) return; lig = v; yaz("lig", lig); ligCiz(); });
 $("#tur").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && L) { tur = b.dataset.v; tabloCiz(); } });
 const haftaGit = (n) => { if (!L) return; hafta = Math.max(1, Math.min(L.H.length, n)); macCiz(); };
 $("#h-geri").addEventListener("click", () => haftaGit(hafta - 1)); $("#h-ileri").addEventListener("click", () => haftaGit(hafta + 1));

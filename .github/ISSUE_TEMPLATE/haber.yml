@@ -46,6 +46,84 @@ body:
         - Trabzonspor
         - Ümraniyespor
         - Vanspor
+        - Alaves
+        - Arsenal
+        - Aston Villa
+        - Atalanta
+        - Athletic Bilbao
+        - Atletico Madrid
+        - Augsburg
+        - Barcelona
+        - Bayern Münih
+        - Bologna
+        - Bournemouth
+        - Brentford
+        - Brighton
+        - Cagliari
+        - Celta Vigo
+        - Chelsea
+        - Como
+        - Coventry City
+        - Crystal Palace
+        - Deportivo
+        - Dortmund
+        - Elche
+        - Elversberg
+        - Espanyol
+        - Everton
+        - Fiorentina
+        - Frankfurt
+        - Freiburg
+        - Frosinone
+        - Fulham
+        - Genoa
+        - Getafe
+        - Hamburg
+        - Hoffenheim
+        - Hull City
+        - Inter
+        - Ipswich Town
+        - Juventus
+        - Köln
+        - Lazio
+        - Lecce
+        - Leeds United
+        - Levante
+        - Leverkusen
+        - Liverpool
+        - Mainz
+        - Malaga
+        - Manchester City
+        - Manchester United
+        - Milan
+        - Monza
+        - Mönchengladbach
+        - Napoli
+        - Newcastle
+        - Nottingham Forest
+        - Osasuna
+        - Paderborn
+        - Parma
+        - Racing Santander
+        - Rayo Vallecano
+        - RB Leipzig
+        - Real Betis
+        - Real Madrid
+        - Real Sociedad
+        - Roma
+        - Sassuolo
+        - Schalke 04
+        - Sevilla
+        - Stuttgart
+        - Sunderland
+        - Torino
+        - Tottenham
+        - Udinese
+        - Union Berlin
+        - Valencia
+        - Venezia
+        - Villarreal
+        - Werder Bremen
       default: 0
     validations:
       required: true
