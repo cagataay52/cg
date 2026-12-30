@@ -1,7 +1,7 @@
 name: Avrupa verisi
 
 # Premier Lig, La Liga, Serie A ve Bundesliga verisini football-data.org'dan okur,
-# skor-agi/veri/avrupa.json dosyasına yazar. Yalnız web sitesi kullanır.
+# skor-agi/veri/avrupa.json dosyasına yazar. Web sitesi ve editör kullanır.
 # Anahtar: Settings > Secrets and variables > Actions > FOOTBALL_DATA_KEY
 on:
   schedule:
