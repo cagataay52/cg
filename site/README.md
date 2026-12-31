@@ -18,3 +18,7 @@ Takipçilere açık site: https://skoragi.web.app/ (yedek adres: https://cagataa
 - Logolar editördeki `LOGO_URL` listesinden (Wikipedia) alındı ve küçültüldü. Kulüplerin tescilli markalarıdır.
 - Skor Ağı logosu `ikon/logo.svg` (işaret ve yazı) ve `ikon/isaret.svg` (yalnız işaret), rengi `#ff6200`. Sayfanın içindeki kopyası `index.html` başındaki `isaret` ve `yazi` çizimleridir.
 - `paylasim.png` bağlantı WhatsApp ya da X'te paylaşılınca çıkan görseldir.
+
+## Yılbaşı teması
+
+İlk açılışta kendiliğinden açık gelir, isteyen kapatır (`localStorage: skoragi-site-yilbasi`). 10 Ocak 2027 gece yarısından sonra tema da düğmeleri de kendiliğinden kaybolur. Tarihi değiştirmek için `index.html` başındaki betikte `Date.UTC(2027,0,10,21)` satırını düzelt, sonra `node site/uret.mjs` çalıştır. Renkler ve süsler `site.css` sonunda, kar ve havai fişek `site.js` içinde "yılbaşı teması" başlığında.

@@ -368,9 +368,32 @@ function macSayfa() {
 
 /* ---------- açık ve koyu görünüm ---------- */
 const acikMi = () => document.documentElement.dataset.tema === "acik";
-function temaYaz() { const a = acikMi(); $("meta[name=theme-color]").content = a ? "#f2f3f5" : "#0b0c0f"; for (const b of document.querySelectorAll("[data-tema-d]")) { const y = a ? "Koyu görünüm" : "Açık görünüm"; b.setAttribute("aria-label", y); b.title = y; const s = b.querySelector("span"); if (s) s.textContent = y; } }
+function temaYaz() { const a = acikMi(); $("meta[name=theme-color]").content = document.documentElement.classList.contains("yb") ? (a ? "#e6f0eb" : "#07150f") : a ? "#f2f3f5" : "#0b0c0f"; for (const b of document.querySelectorAll("[data-tema-d]")) { const y = a ? "Koyu görünüm" : "Açık görünüm"; b.setAttribute("aria-label", y); b.title = y; const s = b.querySelector("span"); if (s) s.textContent = y; } }
 document.addEventListener("click", (e) => { if (!e.target.closest("[data-tema-d]")) return; if (acikMi()) delete document.documentElement.dataset.tema; else document.documentElement.dataset.tema = "acik"; yaz("tema", acikMi() ? "acik" : "koyu"); temaYaz(); });
 temaYaz();
+
+/* ---------- yılbaşı teması ----------
+   html.yv (tema günleri) ve html.yb (tema açık) sınıflarını index.html'nin başındaki betik koyar; bitiş tarihi orada. */
+if (document.documentElement.classList.contains("yv")) {
+ const H = document.documentElement, YENI = Date.UTC(2026, 11, 31, 21), RENK = ["#ff7a1a", "#ffc72e", "#ff4a4a", "#49d17d", "#ffffff", "#5bb8ff"]; // Türkiye'de 1 Ocak 2027 00.00
+ const az = matchMedia("(prefers-reduced-motion:reduce)").matches; let tuval, c, G, Y, D, K = [], F = [], sonra = 0, bitis = 0, once = 0, dongu = 0;
+ const boyut = () => { G = innerWidth; Y = innerHeight; D = Math.min(devicePixelRatio || 1, 1.5); tuval.width = G * D; tuval.height = Y * D; const n = Math.round(Math.min(90, 22 + G / 18)); while (K.length < n) K.push({ x: Math.random(), y: Math.random() * Y, r: 1 + Math.random() ** 2 * 2.6, f: Math.random() * 6.3 }); K.length = n; };
+ const patla = () => { const x = G * (.12 + Math.random() * .76), y = Y * (.12 + Math.random() * .36), r = RENK[Math.floor(Math.random() * RENK.length)], g = Math.min(G, 700) * (.28 + Math.random() * .2); for (let i = 0; i < 44; i++) { const a = i / 44 * 6.283, h = g * (i % 2 ? 1 : .6) * (.9 + Math.random() * .2); F.push({ x, y, vx: Math.cos(a) * h, vy: Math.sin(a) * h, o: 1, r: i % 5 ? r : "#fff" }); } };
+ const ciz = (t) => {
+  if (!H.classList.contains("yb")) { tuval.remove(); tuval = null; dongu = 0; F = []; return; }
+  dongu = requestAnimationFrame(ciz); const d = Math.min(.05, (t - once) / 1000 || 0); once = t; c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, G, Y);
+  c.fillStyle = acikMi() ? "#8fb0c4" : "#fff"; const s = Math.max(.4, 1 - scrollY / 900); // aşağıda tablo okunurken kar seyrelir
+  for (const k of K) { k.y += (14 + k.r * 17) * d; k.f += d * .8; if (k.y > Y + 5) { k.y = -5; k.x = Math.random(); } c.globalAlpha = Math.min(.85, .3 + k.r * .16) * s; c.beginPath(); c.arc(k.x * G + Math.sin(k.f) * (6 + k.r * 5), k.y, k.r, 0, 6.3); c.fill(); }
+  if (t < bitis && t > sonra) { patla(); sonra = t + 260 + Math.random() * 380; }
+  c.lineWidth = 2.2; c.lineCap = "round"; for (const f of F) { const x = f.x, y = f.y; f.vx *= 1 - 1.5 * d; f.vy = f.vy * (1 - 1.5 * d) + 70 * d; f.x += f.vx * d; f.y += f.vy * d; f.o -= d * .75; if (f.o <= 0) continue; c.globalAlpha = f.o; c.strokeStyle = f.r; c.beginPath(); c.moveTo(x - f.vx * .03, y - f.vy * .03); c.lineTo(f.x, f.y); c.stroke(); } F = F.filter((f) => f.o > 0);
+ };
+ const kutla = (sn) => { if (dongu) { sonra = 0; bitis = performance.now() + sn * 1000; } };
+ const say = () => { const m = $("#yil-m"), k = YENI - Date.now(); if (!m) return; if (k <= 0) { m.textContent = "Mutlu yıllar"; $("#yil-s").textContent = "2027"; return; } const s = Math.ceil(k / 1000), iki = (n) => String(n).padStart(2, "0"); m.textContent = "Yeni yıla"; $("#yil-s").textContent = `${iki(Math.floor(s / 3600))}:${iki(Math.floor(s / 60) % 60)}:${iki(s % 60)}`; setTimeout(() => { say(); if (Date.now() >= YENI) kutla(12); }, (k % 1000) + 15); };
+ const uygula = () => { const a = H.classList.contains("yb"), y = a ? "Yılbaşı temasını kaldır" : "Yılbaşı temasını aç"; for (const b of document.querySelectorAll(".yb-d")) { const s = b.querySelector("span"); b.title = y; if (s) s.textContent = a ? "Temayı kaldır" : "Yılbaşı teması"; else b.setAttribute("aria-label", y); } if (a && !az && !tuval) { tuval = document.createElement("canvas"); tuval.id = "kar"; tuval.setAttribute("aria-hidden", "true"); document.body.append(tuval); c = tuval.getContext("2d"); boyut(); dongu = requestAnimationFrame(ciz); } temaYaz(); };
+ document.addEventListener("click", (e) => { const b = e.target.closest("[data-yb-d]"); if (!b) return; const a = H.classList.toggle("yb"); yaz("yilbasi", a ? "acik" : "kapali"); uygula(); if (!b.classList.contains("yb-d")) $("header .yb-d").focus({ preventScroll: true }); });
+ addEventListener("resize", () => tuval && boyut()); uygula(); say();
+ if (SAYFA === "ana" && Date.now() >= YENI && !H.classList.contains("ic")) setTimeout(() => kutla(4), 1500); // yeni yılda siteye her gelişte kısa kutlama
+}
 
 /* ---------- arama ---------- */
 const ARA = document.createElement("dialog"); ARA.id = "ara"; ARA.setAttribute("aria-label", "Sitede ara");
