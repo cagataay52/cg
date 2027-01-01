@@ -1,10 +1,10 @@
 // Zamanlayıcı: GitHub zamanlanmış işleri saatlerce geciktirdiği için maç saatlerinde skor işlerini yarım saatte bir bu betik başlatır.
-// Oynanan ya da 4 saat içinde başlayacak maç yoksa hemen biter; o zaman işler kendi zamanlarıyla çalışır.
+// Oynanan ya da 7 saat içinde başlayacak maç yoksa hemen biter; o zaman işler kendi zamanlarıyla çalışır.
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const DK = 60e3, SAAT = 60 * DK;
-export const ARA = 30 * DK, ONCE = 4 * SAAT, MAC = 3 * SAAT, SURE = 5.3 * SAAT, HABER = 55 * DK; // bir iş en çok 6 saat sürebilir
+export const ARA = 30 * DK, ONCE = 7 * SAAT, MAC = 3 * SAAT, SURE = 5.3 * SAAT, HABER = 55 * DK; // bir iş en çok 6 saat sürebilir
 const an = (t, s) => { const m = /^(\d\d)\.(\d\d)\.(\d{4})$/.exec(t ?? ""), k = /^(\d\d):(\d\d)$/.exec(s ?? ""); return m && k ? Date.parse(`${m[3]}-${m[2]}-${m[1]}T${s}:00+03:00`) : NaN; };
 
 /** Bütün maçların başlama anı ve o maçın skorunu getiren iş. */
