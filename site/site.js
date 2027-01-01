@@ -289,16 +289,26 @@ function enlerCiz() {
  $("#en-liste").innerHTML = S.map((x) => `<li><b>${x.u}<small>${x.ek}</small></b><div><h3>${x.ad}</h3><p>${x.K.slice(0, 3).map(adBag).join("")}${x.K.length > 3 ? `<span>ve ${x.K.length - 3} takım daha</span>` : ""}</p></div></li>`).join("");
 }
 
-/* ---------- haberler: skor-agi/veri/haber.json ---------- */
+/* ---------- haberler: skor-agi/veri/haber.json ----------
+   Kendi haberleri sitede açılır; TRT Haber ve TFF başlıkları (adres alanı olanlar) kendi sitelerinde açılır. */
+function haberKur(h) { if (!h) return null; const yeni = (x) => Date.now() - Date.parse(x.tarih) < 5 * 864e5, K = h.haberler, X = [...K, ...(h.dis || []).filter((x) => /^https:\/\/www\.(trthaber\.com|tff\.org)\//.test(x.adres))].sort((a, b) => Date.parse(b.tarih) - Date.parse(a.tarih)); return { ...h, haberler: [...X.filter((x) => !x.adres && yeni(x)), ...X.filter((x) => x.adres || !yeni(x))] }; } // son 5 günün kendi haberleri başta
+const haberGit = (h) => (h.adres ? `href="${esc(h.adres)}" target="_blank" rel="noopener"` : `href="${esc(haberYol(h.no))}"`);
+let ADLAR = null; // başlıkta adı geçen ilk takım
+function baslikTakim(b) {
+ ADLAR ||= [...new Map(TAKIM.map((t) => [t[1], kat(t[1]).replace(/\b(fk|sk|fc|1969)\b/g, "").trim()]))].filter((x) => x[1].length > 3).map(([ad, k]) => [ad, new RegExp(`(^|[^a-z0-9])${k.replace(/[^a-z0-9 ]/g, ".").replace(/ +/g, " +")}${k.length < 7 ? "(?![a-z0-9])" : ""}`)]);
+ const k = kat(b); let ilk = 1e9, ad = ""; for (const [a, r] of ADLAR) { const m = r.exec(k); if (m && m.index < ilk) { ilk = m.index; ad = a; } } return ad;
+}
 const haberGun = (h) => { const d = new Date(h.tarih); return isNaN(d) ? "" : d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", timeZone: "Europe/Istanbul" }); };
-const haberTakim = (h) => { if (!h.takim) return ""; const t = takim(h.takim); if (t.dosya) adla[t.ad] = t; return t.dosya ? t.ad : ""; };
-const haberKapak = (h) => { const a = haberTakim(h); return a ? `<span class="hk" style="--a:${renk(a)}">${logo(a, 1)}</span>` : `<span class="hk gn"><svg aria-hidden="true"><use href="#isaret"/></svg></span>`; };
-const haberSatir = (h) => `<li><a href="${esc(haberYol(h.no))}">${haberKapak(h)}<div><h3>${esc(h.baslik)}</h3><p>${esc([h.tur, haberGun(h)].filter(Boolean).join(", "))}</p></div></a></li>`;
+const haberTakim = (h) => { const a = h.takim || (h.adres ? baslikTakim(h.baslik) : ""); if (!a) return ""; const t = takim(a); if (t.dosya) adla[t.ad] = t; return t.dosya ? t.ad : ""; };
+const haberKapak = (h) => { const a = haberTakim(h); return a ? `<span class="hk" style="--a:${renk(a)}">${logo(a, 1)}</span>` : h.adres ? `<span class="hk ky" aria-hidden="true">${esc(h.kaynak)}</span>` : `<span class="hk gn"><svg aria-hidden="true"><use href="#isaret"/></svg></span>`; };
+const haberSatir = (h) => `<li><a ${haberGit(h)}>${haberKapak(h)}<div><h3>${esc(h.baslik)}</h3><p>${esc([h.adres ? h.kaynak : h.tur, haberGun(h)].filter(Boolean).join(", "))}${h.adres ? `${OK_DIS}<span class="gz">, yeni sekmede açılır</span>` : ""}</p></div></a></li>`;
+const OK_DIS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h11v11M19 5L6 18"/></svg>`, haberNot = (X) => (X.some((h) => h.adres) ? `<p class="alt hn">TRT Haber ve TFF başlıklarına basınca haber kendi sitesinde açılır.</p>` : "");
 const haberListe = (X) => `<ul class="hl">${X.map(haberSatir).join("")}</ul>`;
-function haberAna() { const X = HB?.haberler || []; $("#haberler").hidden = $("nav .hbr").hidden = !X.length; if (X.length) $("#hb-liste").innerHTML = haberListe(X.slice(0, 4)); }
+function haberAna() { let n = 0; const X = (HB?.haberler || []).filter((h) => h.kaynak !== "TFF" || !h.adres || n++ < 2); // ana sayfada en çok 2 TFF duyurusu
+ $("#haberler").hidden = $("nav .hbr").hidden = !X.length; if (X.length) $("#hb-liste").innerHTML = haberListe(X.slice(0, 6)) + haberNot(X.slice(0, 6)); }
 function haberSayfa() {
- const X = HB?.haberler || [], no = +new URLSearchParams(location.search).get("no"), h = X.find((x) => x.no === no), Y = X.filter((x) => x !== h);
- if (!h) { $("#hb-ic").innerHTML = `${no ? `<p class="alt" style="margin-bottom:22px">Bu haber kaldırılmış ya da adresi yanlış.</p>` : ""}${X.length ? haberListe(X) : `<p class="alt">Henüz haber yok. Güncel paylaşımlar için <a href="https://www.instagram.com/skoragi/" target="_blank" rel="noopener">Instagram'da @skoragi</a>.</p>`}`; return; }
+ const X = HB?.haberler || [], no = +new URLSearchParams(location.search).get("no"), h = X.find((x) => x.no && x.no === no), Y = X.filter((x) => x !== h);
+ if (!h) { $("#hb-ic").innerHTML = `${no ? `<p class="alt" style="margin-bottom:22px">Bu haber kaldırılmış ya da adresi yanlış.</p>` : ""}${X.length ? `<div>${haberListe(X)}${haberNot(X)}</div>` : `<p class="alt">Henüz haber yok. Güncel paylaşımlar için <a href="https://www.instagram.com/skoragi/" target="_blank" rel="noopener">Instagram'da @skoragi</a>.</p>`}`; return; }
  const a = haberTakim(h); document.title = `${h.baslik} | Skor Ağı`; $("h1").textContent = h.baslik;
  $("#hb-ic").innerHTML = `<article>${haberKapak(h)}<p class="alt">${esc([h.tur, haberGun(h)].filter(Boolean).join(", "))}</p>${String(h.metin).split(/\n\s*\n/).map((p) => `<p>${esc(p.trim()).replace(/\n/g, "<br>")}</p>`).join("")}${h.kaynak ? `<p class="alt">Kaynak: ${esc(h.kaynak)}</p>` : ""}<div class="dg"><button class="b d" type="button" data-paylas>Haberi paylaş</button>${a ? `<a class="b" href="${esc(takimYol(a))}">${esc(a)} sayfası</a>` : ""}</div></article>${Y.length ? `<aside><h2>Diğer haberler</h2>${haberListe(Y.slice(0, 5))}</aside>` : ""}`;
 }
@@ -347,7 +357,7 @@ function siraCiz() {
 function takimEk() { // transferler ve takımın haberleri sonradan gelir
  if (!L) return; const T = Object.entries(TR?.ligler?.[lig]?.takimlar || {}).find(([k]) => takim(k).ad === tkAd)?.[1], X = (HB?.haberler || []).filter((h) => haberTakim(h) === tkAd);
  $("#transfer").hidden = !T; if (T) { trYaz(T); $("#tr-k").innerHTML = trKaynak(TR.ligler[lig]); if (!takimEk.o) { takimEk.o = 1; trOlay(() => trYaz(T)); } }
- $("#haberler").hidden = !X.length; if (X.length) $("#hb-liste").innerHTML = haberListe(X.slice(0, 4));
+ $("#haberler").hidden = !X.length; if (X.length) $("#hb-liste").innerHTML = haberListe(X.slice(0, 4)) + haberNot(X.slice(0, 4));
 }
 function takimlarSayfa() { $("#t-hepsi").innerHTML = Object.keys(LIG).map((k) => { const l = ligAl(k); return l ? `<h2 id="${k}">${esc(l.ad)}</h2><ul class="tkl">${l.tablo.map((t, i) => `<li><a href="${esc(takimYol(t.ad))}">${logo(t.ad, 0)}<span>${esc(t.ad)}<small>${i + 1}. sırada, ${t.p} puan</small></span></a></li>`).join("")}</ul>` : ""; }).join(""); }
 
@@ -412,9 +422,9 @@ function araCiz() {
  const A = T.filter((t) => t.kisa === s), tk = [...A, ...sec(T, 6).filter((t) => !A.includes(t))], tek = (p) => T.filter((t) => t.kisa === p || (p.length > 1 && t.k.split(" ").some((w) => w.startsWith(p)))).map((t) => t.ad);
  let mc = []; if (P.length > 1) { const X = P.map(tek).filter((x) => x.length); for (const k of Object.keys(LIG)) for (const m of ligAl(k)?.H.flat() || []) if (X.length > 1 && X.some((a, i) => a.includes(m.ev) && X.some((b, j) => i !== j && b.includes(m.dep)))) mc.push(m); }
  if (!mc.length && tk.length === 1) { const l = ligAl(tk[0].lig), bu = (m) => m.ev === tk[0].ad || m.dep === tk[0].ad; mc = [l.O.filter(bu).pop(), l.H.flat().filter((m) => m.es == null && bu(m)).sort(sirayla).find((m) => m.gun || m.n >= l.bu)].filter(Boolean); }
- const oy = sec(oyuncular(), 8), hb = (HB?.haberler || []).filter((h) => uyar(kat(h.baslik)) < 9).slice(0, 4), sat = (y, g, a, n, b = "") => `<li><a href="${esc(y)}">${g}<p>${esc(a)}<small>${esc(n)}</small></p>${b}</a></li>`, grup = (a, X) => (X.length ? `<h3>${a}</h3><ul>${X.join("")}</ul>` : "");
+ const oy = sec(oyuncular(), 8), hb = (HB?.haberler || []).filter((h) => uyar(kat(h.baslik)) < 9).slice(0, 4), sat = (y, g, a, n, b = "", d = 0) => `<li><a href="${esc(y)}"${d ? ' target="_blank" rel="noopener"' : ""}>${g}<p>${esc(a)}<small>${esc(n)}</small></p>${b}</a></li>`, grup = (a, X) => (X.length ? `<h3>${a}</h3><ul>${X.join("")}</ul>` : "");
  S.innerHTML = grup("Takımlar", tk.map((t) => sat(takimYol(t.ad), logo(t.ad), t.ad, t.not))) + grup("Maçlar", mc.slice(0, 6).map((m) => sat(macYol(m.id), logo(m.ev) + logo(m.dep), `${m.ev} - ${m.dep}`, [`${m.n}. hafta`, m.gun ? gunKisa(m.gun) : ""].filter(Boolean).join(", "), m.es != null ? `<b>${m.es}-${m.ds}</b>` : ""))) +
-  grup("Oyuncular", oy.map((x) => sat(takimYol(x.takim), logo(x.takim), x.ad, `${x.takim}, ${x.not}`))) + grup("Haberler", hb.map((h) => sat(haberYol(h.no), haberKapak(h), h.baslik, haberGun(h)))) || `<p class="alt">"${esc($("#ara-y").value.trim())}" için sonuç yok. Oyunculardan yalnız gol krallığında ve transfer listesinde olanlar aranır.</p>`;
+  grup("Oyuncular", oy.map((x) => sat(takimYol(x.takim), logo(x.takim), x.ad, `${x.takim}, ${x.not}`))) + grup("Haberler", hb.map((h) => sat(h.adres || haberYol(h.no), haberKapak(h), h.baslik, [h.adres && h.kaynak, haberGun(h)].filter(Boolean).join(", "), "", h.adres))) || `<p class="alt">"${esc($("#ara-y").value.trim())}" için sonuç yok. Oyunculardan yalnız gol krallığında ve transfer listesinde olanlar aranır.</p>`;
 }
 $("#ara-ac").addEventListener("click", () => { ARA.showModal(); araCiz(); $("#ara-y").focus(); $("#ara-y").select(); });
 $("#ara-y").addEventListener("input", araCiz);
@@ -451,7 +461,7 @@ async function basla() {
  if (!(await tff)) { $("#hata").hidden = false; acilisKapat(); return; }
  if (avrupaGerek()) await AV;
  CIZ[SAYFA](); if (ARA.open) araCiz(); if (["takim", "mac"].includes(SAYFA) && L) { yaz("lig", lig); zamanYaz(); } const b = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), git = () => b && !b.hidden && b.scrollIntoView({ behavior: "instant" });
- const son = ek.then(([t, h]) => { TR = t; HB = h; EKCIZ[SAYFA]?.(); if (SAYFA !== "ana") { $("nav .trn").hidden = !TR?.ligler?.[lig]; $("nav .hbr").hidden = !HB?.haberler?.length; } if (Math.abs(scrollY - yer) < 40) git(); });
+ const son = ek.then(([t, h]) => { TR = t; HB = haberKur(h); EKCIZ[SAYFA]?.(); if (SAYFA !== "ana") { $("nav .trn").hidden = !TR?.ligler?.[lig]; $("nav .hbr").hidden = !HB?.haberler?.length; } if (Math.abs(scrollY - yer) < 40) git(); });
  git(); let yer = scrollY; await Promise.race([son, bekle(800)]); acilisKapat();
 }
 

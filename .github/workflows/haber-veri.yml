@@ -2,7 +2,10 @@ name: Haber verisi
 
 # Depo sahibi "Haber yaz" formunu doldurunca (Issues) haberi skor-agi/veri/haber.json dosyasına yazar.
 # Site haberleri bu dosyadan okur. Kayıt kapatılınca haber siteden kalkar.
+# TRT Haber ve TFF'nin futbol başlıklarını da aynı dosyaya ekler (yalnız başlık, tarih ve bağlantı).
 on:
+  schedule:
+    - cron: "41 * * * *" # GitHub geciktirebilir; maç saatlerinde "Zamanlayıcı" işi de başlatır
   issues:
     types: [opened, edited, closed, reopened, deleted]
   workflow_dispatch: # Actions sekmesinden elle çalıştırmak için

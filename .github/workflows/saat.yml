@@ -1,0 +1,38 @@
+name: Zamanlayıcı
+
+# Maç saatlerinde TFF ve Avrupa verisi işlerini yarım saatte bir, haber işini saatte bir başlatır.
+# GitHub zamanlanmış işleri saatlerce geciktirdiği için gerekiyor. Yakında maç yoksa bir dakikadan kısa sürer.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch: # kendini yeniden başlatması ve elle çalıştırmak için
+  push:
+    branches: [main]
+    paths:
+      - "skor-agi/veri/saat.mjs"
+      - ".github/workflows/saat.yml"
+
+permissions:
+  contents: read
+  actions: write # öteki işleri başlatmak için
+
+concurrency:
+  group: zamanlayici
+  cancel-in-progress: false
+
+jobs:
+  bekle:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: skor-agi/veri
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Maç saatlerinde işleri başlat
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node skor-agi/veri/saat.mjs
