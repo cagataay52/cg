@@ -1,5 +1,5 @@
 {
- "guncel": "2027-01-02T00:49:57.730Z",
+ "guncel": "2027-01-02T14:41:21.735Z",
  "ligler": {
   "superlig": {
    "sezon": "2026-27",
@@ -14,8 +14,7 @@
     "Gençlerbirliği",
     "Göztepe",
     "İstanbul Başakşehir",
-    "Kocaelispor",
-    "Samsunspor"
+    "Kocaelispor"
    ],
    "takimlar": {
     "Beşiktaş": {
@@ -1482,6 +1481,165 @@
       {
        "ad": "Adamo Nagalo",
        "kulup": "PSV",
+       "bedel": "Kiradan döndü"
+      }
+     ]
+    },
+    "Samsunspor": {
+     "gelen": [
+      {
+       "ad": "Fatih Kaya",
+       "kulup": "Wehen Wiesbaden"
+      },
+      {
+       "ad": "Bilal Bayazıt",
+       "kulup": "Kayserispor",
+       "bedel": "Bedelsiz"
+      },
+      {
+       "ad": "Samed Onur",
+       "kulup": "Gençlerbirliği",
+       "bedel": "Bedelsiz"
+      },
+      {
+       "ad": "Cheick Diabaté",
+       "kulup": "Korhogo",
+       "bedel": "Bedelsiz"
+      },
+      {
+       "ad": "Elliot Watt",
+       "kulup": "Motherwell"
+      },
+      {
+       "ad": "Antoine Sekongo",
+       "kulup": "Dunkerque"
+      },
+      {
+       "ad": "Igor Drapiński",
+       "kulup": "Piast"
+      },
+      {
+       "ad": "Gabriele Guarino",
+       "kulup": "Empoli"
+      },
+      {
+       "ad": "Oskar Øhlenschlæger",
+       "kulup": "Fredrikstad"
+      },
+      {
+       "ad": "Strahinja Eraković",
+       "kulup": "Zenit",
+       "bedel": "Kiralık"
+      },
+      {
+       "ad": "Mohamed Bayo",
+       "kulup": "Lille"
+      },
+      {
+       "ad": "Arbnor Muja",
+       "kulup": "Sint-Truidense",
+       "bedel": "Kiradan döndü"
+      },
+      {
+       "ad": "Haluk Mustafa Tan",
+       "kulup": "Elazığspor",
+       "bedel": "Kiradan döndü"
+      },
+      {
+       "ad": "Richie Omorowa",
+       "kulup": "Olimpiakos Lefkosias",
+       "bedel": "Kiradan döndü"
+      }
+     ],
+     "giden": [
+      {
+       "ad": "Marius Mouandilmadji",
+       "kulup": "Olimpiakos",
+       "bedel": "€7 mn"
+      },
+      {
+       "ad": "Franck Atoen",
+       "kulup": "Dunkerque",
+       "bedel": "Kiralık"
+      },
+      {
+       "ad": "Rick van Drongelen",
+       "kulup": "Panathinaikos"
+      },
+      {
+       "ad": "Muhammet Ali Özbaskıcı",
+       "kulup": "Sakaryaspor",
+       "bedel": "Kiralık"
+      },
+      {
+       "ad": "Carlo Holse",
+       "kulup": "St. Louis City"
+      },
+      {
+       "ad": "Arbnor Muja",
+       "kulup": "Sint-Truidense"
+      },
+      {
+       "ad": "Cherif Ndiaye",
+       "kulup": "PAOK",
+       "bedel": "Kiralık"
+      },
+      {
+       "ad": "Antoine Makoumbou",
+       "kulup": "Sampdoria",
+       "bedel": "Kiralık"
+      },
+      {
+       "ad": "Richie Omorowa",
+       "kulup": "Jong Utrecht",
+       "bedel": "Kiralık"
+      },
+      {
+       "ad": "Toni Borevković",
+       "kulup": "Vitória",
+       "bedel": "Kiralık"
+      },
+      {
+       "ad": "Ebrima Ceesay",
+       "kulup": "Sivasspor",
+       "bedel": "Kiralık"
+      },
+      {
+       "ad": "Cheick Diabaté",
+       "kulup": "Rudeš",
+       "bedel": "Kiralık"
+      },
+      {
+       "ad": "Tahsin Bülbül",
+       "kulup": "Şanlıurfaspor",
+       "bedel": "Kiralık"
+      },
+      {
+       "ad": "Ali Badra Diabaté",
+       "kulup": "El-Kadisiye"
+      },
+      {
+       "ad": "Zeki Yavru",
+       "kulup": "Bursaspor",
+       "bedel": "Sözleşme feshi"
+      },
+      {
+       "ad": "Soner Gönül",
+       "kulup": "Iğdır",
+       "bedel": "Sözleşme feshi"
+      },
+      {
+       "ad": "Olivier Ntcham",
+       "bedel": "Sözleşme feshi"
+      },
+      {
+       "ad": "Ľubomír Šatka",
+       "kulup": "Omonia",
+       "bedel": "Sözleşme feshi"
+      },
+      {
+       "ad": "İrfan Can Eğribayat",
+       "kulup": "Fenerbahçe",
        "bedel": "Kiradan döndü"
       }
      ]
